@@ -163,10 +163,18 @@
       <button class="mc-toggle" id="mc-toggle" onclick="toggleMC()">🧠 Hard MC: OFF</button>
     </div>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--muted)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:.84rem;color:var(--muted)">
       <span id="fc-counter">Card 1 of 105</span>
       <span id="fc-score">Got it: 0 · Missed: 0</span>
-      <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="shuffleDeck()">🔀 Shuffle</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="shuffleDeck()">🔀 Shuffle</button>
+        <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="copyMissed()">📋 Copy Missed</button>
+        <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="resetProgress()">🗑️ Reset</button>
+      </div>
+    </div>
+    <div id="round-banner" style="display:none;background:rgba(248,113,113,.18);border:1px solid var(--red);border-radius:12px;padding:12px 14px;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span id="round-msg" style="font-weight:800;color:#fecaca"></span>
+      <button class="btn red" style="padding:7px 14px" onclick="startMissedReview()">🔁 Re-Review Missed Now</button>
     </div>
     <div class="progress-track"><div class="progress-fill" id="fc-bar"></div></div>
 
@@ -317,8 +325,45 @@ const allCards = [{"cat": "u1", "src": "core", "v": "🌻", "f": "A sunflower tu
 
 let deck = [...allCards];
 let idx = 0, flipped = false, mcMode = false, mcLocked = false;
-let gotSet = new Set(), missedSet = new Set();
+const STORAGE_KEY = 'bio_finals_progress_v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) {}
+let gotSet = new Set(saved.got || []);
+let missedSet = new Set(saved.missed || []);
 let currentShuffledOpts = [];
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      got: [...gotSet],
+      missed: [...missedSet]
+    }));
+  } catch(e) {}
+}
+
+function startMissedReview() {
+  document.getElementById('round-banner').style.display = 'none';
+  const btn = document.getElementById('missed-btn');
+  filterCards('missed', btn);
+}
+
+function copyMissed() {
+  if (missedSet.size === 0) { alert('No missed cards yet!'); return; }
+  const lines = allCards.filter(c => missedSet.has(c.f)).map((c, i) => `${i+1}. ${c.f} (Answer: ${c.b})`);
+  const txt = 'Review these missed Bio questions with me:\n' + lines.join('\n');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => alert(`Copied ${lines.length} missed question(s) — paste them in chat to re-review!`));
+  } else {
+    prompt('Copy your missed questions:', txt);
+  }
+}
+
+function resetProgress() {
+  if (!confirm('Reset all Got It & Missed tracking?')) return;
+  gotSet.clear(); missedSet.clear(); saveProgress();
+  document.getElementById('round-banner').style.display = 'none';
+  renderCard();
+}
 
 function showTab(id, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -435,7 +480,8 @@ function pickMC(i, btn) {
     btn.classList.add('wrong');
     missedSet.add(c.f);
   }
-  document.getElementById('fc-hint').textContent = (ok ? '✅ Correct! ' : '❌ Missed — added to Missed pile. ') + c.h;
+  saveProgress();
+  document.getElementById('fc-hint').textContent = (ok ? '✅ Correct! ' : '❌ Missed — saved to Missed pile for re-review. ') + c.h;
   document.getElementById('fc-score').textContent = `Got it: ${gotSet.size} · Missed: ${missedSet.size}`;
   document.getElementById('missed-btn').textContent = `🔁 Missed (${missedSet.size})`;
   document.getElementById('fc-bar').style.width = `${Math.min(100, (gotSet.size / allCards.length) * 100)}%`;
@@ -445,9 +491,17 @@ function markCard(ok) {
   const c = deck[idx];
   if (ok) { gotSet.add(c.f); missedSet.delete(c.f); }
   else { missedSet.add(c.f); deck.push(c); }
+  saveProgress();
   nextCard();
 }
-function nextCard() { idx = (idx + 1) % deck.length; flipped = false; renderCard(); }
+function nextCard() {
+  if (idx + 1 >= deck.length && missedSet.size > 0) {
+    const b = document.getElementById('round-banner');
+    document.getElementById('round-msg').textContent = `Round done! You missed ${missedSet.size} card(s) — ready to re-review them?`;
+    b.style.display = 'flex';
+  }
+  idx = (idx + 1) % deck.length; flipped = false; renderCard();
+}
 function prevCard() { idx = (idx - 1 + deck.length) % deck.length; flipped = false; renderCard(); }
 
 document.addEventListener('keydown', e => {
