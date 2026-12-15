@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Honors Biology + Faith Finals — Visual Hub (Tue 12/15)</title>
+<title>Honors Biology (105 Cards + Hard MC) + Faith — Visual Hub</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -17,7 +17,6 @@
     --purple: #c084fc;
     --amber: #fbbf24;
     --red: #f87171;
-    --teal: #2dd4bf;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -25,22 +24,25 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding: 18px;
+    padding: 16px;
     max-width: 1060px;
     margin: 0 auto;
   }
   header {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
   }
-  h1 { font-size: 1.45rem; font-weight: 800; }
-  .sub { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.4rem; font-weight: 800; }
+  .sub { font-size: .84rem; color: var(--muted); }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { font-size: .82rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); }
+  .pill { font-size: .8rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); }
   .pill.bio { background: rgba(34,197,94,.16); border-color: var(--green); color: #bbf7d0; }
   .pill.faith { background: rgba(192,132,252,.16); border-color: var(--purple); color: #e9d5ff; }
 
-  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; position: sticky; top: 0; background: rgba(15,23,42,.95); padding: 10px 0; z-index: 10; }
+  nav.tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    position: sticky; top: 0; background: rgba(15,23,42,.96); padding: 10px 0; z-index: 10;
+  }
   nav.tabs button {
     background: var(--card); color: var(--muted); border: 1px solid var(--border);
     padding: 9px 14px; border-radius: 10px; font-size: .9rem; font-weight: 700; cursor: pointer;
@@ -55,125 +57,146 @@
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 16px; display: flex; flex-direction: column; gap: 10px;
   }
-  .card h2 { font-size: 1.05rem; color: var(--blue); display: flex; align-items: center; gap: 8px; }
+  .card h2 { font-size: 1.03rem; color: var(--blue); }
   .visual-box {
     background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
     padding: 12px; display: flex; flex-direction: column; gap: 8px;
   }
-  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
   th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
   th { color: var(--amber); background: #0b1220; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .76rem; font-weight: 700; }
   .t-orange { background: rgba(251,146,60,.22); color: #fdba74; }
   .t-dark { background: rgba(99,102,241,.28); color: #c7d2fe; }
   .t-purple { background: rgba(192,132,252,.25); color: #e9d5ff; }
   .t-yellow { background: rgba(251,191,36,.22); color: #fde68a; }
   .t-green { background: rgba(34,197,94,.2); color: #bbf7d0; }
-  .t-red { background: rgba(248,113,113,.2); color: #fecaca; }
   .t-blue { background: rgba(56,189,248,.2); color: #bae6fd; }
 
-  /* Flashcards */
-  .fc-wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-  .fc-filters { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  /* Flashcards + Optional Hard MC Mode */
+  .fc-wrap { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .fc-topbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+  .fc-filters { display: flex; flex-wrap: wrap; gap: 6px; }
   .fc-filters button {
     background: var(--card); color: var(--muted); border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; cursor: pointer;
+    padding: 6px 11px; border-radius: 999px; font-size: .8rem; font-weight: 700; cursor: pointer;
   }
   .fc-filters button.active { background: var(--blue); color: #082f49; border-color: var(--blue); }
+
+  .mc-toggle {
+    background: var(--card); color: var(--amber); border: 2px solid var(--amber);
+    padding: 7px 14px; border-radius: 999px; font-size: .86rem; font-weight: 800; cursor: pointer;
+  }
+  .mc-toggle.on { background: var(--amber); color: #1c1917; }
+
   .progress-track { height: 10px; background: var(--card); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
   .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width .2s; }
+
   .fc-card {
     background: var(--card); border: 2px solid var(--border); border-radius: 18px;
-    min-height: 290px; padding: 24px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center; gap: 14px;
+    min-height: 290px; padding: 22px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 12px;
     cursor: pointer; user-select: none;
   }
+  .fc-card.mc-active { cursor: default; text-align: left; align-items: stretch; }
   .fc-card.flipped { border-color: var(--green); background: #142634; }
-  .fc-cat { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); font-weight: 800; }
-  .fc-visual { font-size: 3.1rem; line-height: 1; }
-  .fc-front { font-size: 1.4rem; font-weight: 800; }
-  .fc-back { font-size: 1.18rem; font-weight: 700; color: var(--green); }
-  .fc-hint { font-size: .88rem; color: var(--muted); max-width: 500px; }
-  .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    background: var(--card-hi); color: var(--text); border: 1px solid var(--border);
-    padding: 10px 18px; border-radius: 10px; font-size: .92rem; font-weight: 700; cursor: pointer;
-  }
-  .btn.green { background: rgba(34,197,94,.2); border-color: var(--green); color: #bbf7d0; }
-  .btn.red { background: rgba(248,113,113,.2); border-color: var(--red); color: #fecaca; }
+  .fc-cat { font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); font-weight: 800; text-align: center; }
+  .fc-visual { font-size: 2.7rem; line-height: 1; text-align: center; }
+  .fc-img { max-width: 100%; max-height: 230px; border-radius: 10px; border: 1px solid var(--border); margin: 0 auto; display: block; background: #fff; }
+  .fc-front { font-size: 1.24rem; font-weight: 800; text-align: center; }
+  .fc-back { font-size: 1.15rem; font-weight: 800; color: var(--green); text-align: center; }
+  .fc-hint { font-size: .88rem; color: var(--muted); text-align: center; }
 
-  /* Quick Quiz */
-  .quiz-box { max-width: 680px; margin: 0 auto; }
+  .mc-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
   .opt {
     width: 100%; text-align: left; background: #0b1220; color: var(--text);
     border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-    font-size: .95rem; font-weight: 600; cursor: pointer; margin-top: 8px;
+    font-size: .95rem; font-weight: 600; cursor: pointer;
   }
-  .opt:hover { border-color: var(--blue); }
+  .opt:hover:not(:disabled) { border-color: var(--blue); }
   .opt.correct { background: rgba(34,197,94,.22); border-color: var(--green); color: #bbf7d0; }
   .opt.wrong { background: rgba(248,113,113,.22); border-color: var(--red); color: #fecaca; }
 
-  .essay-item { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
+  .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    background: var(--card-hi); color: var(--text); border: 1px solid var(--border);
+    padding: 10px 16px; border-radius: 10px; font-size: .9rem; font-weight: 700; cursor: pointer;
+  }
+  .btn.green { background: rgba(34,197,94,.2); border-color: var(--green); color: #bbf7d0; }
+  .btn.red { background: rgba(248,113,113,.2); border-color: var(--red); color: #fecaca; }
+  .essay-item { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; margin-top: 8px; font-size: .92rem; }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Tue Dec 15 Finals — Visual Study Hub</h1>
-    <div class="sub">Charlie Sturm · Priority #1: Honors Biology (need 90%+) · Backup: Catholic Faith (need 86%+)</div>
+    <h1>Honors Bio (105 Cards + Hard MC) &amp; Faith Hub</h1>
+    <div class="sub">Includes ALL 75 Official Kahoot Review Questions (w/ diagrams) + 30 Hard Honors Cards + 10 Review Stations</div>
   </div>
   <div class="pills">
-    <span class="pill bio">🧬 Bio: 9:30 AM · Rm 118 (Need 90%+)</span>
-    <span class="pill faith">✝️ Faith: 8:00 AM · Rm 215 (Need 86%+)</span>
+    <span class="pill bio">🧬 Bio: Tue 9:30 AM · Rm 118 (Need 90%+)</span>
+    <span class="pill faith">✝️ Faith: Tue 8:00 AM · Rm 215 (Need 86%+)</span>
   </div>
 </header>
 
 <nav class="tabs">
-  <button class="active" onclick="showTab('cards', this)">1. Bio Picture Flashcards (30)</button>
-  <button onclick="showTab('visuals', this)">2. Bio Visual Cheat Sheets</button>
-  <button onclick="showTab('quiz', this)">3. Bio Rapid-Fire Quiz (15 Qs)</button>
-  <button class="faith-tab" onclick="showTab('faith', this)">4. Faith 5-Min Crash Sheet</button>
+  <button class="active" onclick="showTab('cards', this)">1. Bio Flashcards &amp; Hard MC (105)</button>
+  <button onclick="showTab('visuals', this)">2. Bio Visual Cheat Sheets (All 4 Units)</button>
+  <button class="faith-tab" onclick="showTab('faith', this)">3. Faith 5-Min Crash Sheet</button>
 </nav>
 
-<!-- ==================== TAB 1: BIO FLASHCARDS ==================== -->
+<!-- ==================== TAB 1: FLASHCARDS + OPTIONAL HARD MC ==================== -->
 <section id="cards" class="panel active">
   <div class="fc-wrap">
-    <div class="fc-filters">
-      <button class="active" onclick="filterCards('all', this)">All (30)</button>
-      <button onclick="filterCards('u1', this)">🔬 U1: Life & Domains</button>
-      <button onclick="filterCards('u2', this)">🌿 U2: Ecology</button>
-      <button onclick="filterCards('u3', this)">🧪 U3: Chem & Food Tests</button>
-      <button onclick="filterCards('u4', this)">🧫 U4: Cells & Transport</button>
+    <div class="fc-topbar">
+      <div class="fc-filters">
+        <button class="active" onclick="filterCards('all', this)">All (105)</button>
+        <button onclick="filterCards('core', this)">🎯 30 Hard Core</button>
+        <button onclick="filterCards('kahoot', this)">⚡ 75 Kahoot</button>
+        <button onclick="filterCards('u1', this)">🔬 U1</button>
+        <button onclick="filterCards('u2', this)">🌿 U2</button>
+        <button onclick="filterCards('u3', this)">🧪 U3</button>
+        <button onclick="filterCards('u4', this)">🧫 U4</button>
+        <button onclick="filterCards('missed', this)" id="missed-btn">🔁 Missed (0)</button>
+      </div>
+      <button class="mc-toggle" id="mc-toggle" onclick="toggleMC()">🧠 Hard MC: OFF</button>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)">
-      <span id="fc-counter">Card 1 of 30</span>
-      <span id="fc-score">Got it: 0 · Drill again: 0</span>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--muted)">
+      <span id="fc-counter">Card 1 of 105</span>
+      <span id="fc-score">Got it: 0 · Missed: 0</span>
+      <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="shuffleDeck()">🔀 Shuffle</button>
     </div>
     <div class="progress-track"><div class="progress-fill" id="fc-bar"></div></div>
 
-    <div class="fc-card" id="fc-card" onclick="flipCard()">
+    <div class="fc-card" id="fc-card" onclick="onCardClick()">
       <div class="fc-cat" id="fc-cat"></div>
       <div class="fc-visual" id="fc-visual"></div>
+      <img class="fc-img" id="fc-img" style="display:none" alt="Biology diagram" />
       <div class="fc-front" id="fc-front"></div>
       <div class="fc-back" id="fc-back" style="display:none"></div>
+      <div class="mc-opts" id="mc-opts" style="display:none"></div>
       <div class="fc-hint" id="fc-hint">Tap card to flip</div>
     </div>
 
-    <div class="btn-row">
+    <div class="btn-row" id="flip-controls">
+      <button class="btn" onclick="prevCard()">← Prev</button>
       <button class="btn red" onclick="markCard(false)">🔁 Drill Again</button>
       <button class="btn green" onclick="markCard(true)">✅ Got It</button>
+    </div>
+    <div class="btn-row" id="mc-controls" style="display:none">
+      <button class="btn" onclick="prevCard()">← Prev</button>
+      <button class="btn green" id="mc-next" onclick="nextCard()">Next Card →</button>
     </div>
   </div>
 </section>
 
-<!-- ==================== TAB 2: BIO VISUAL CHEAT SHEETS ==================== -->
+<!-- ==================== TAB 2: COMPLETE BIO VISUAL CHEAT SHEETS ==================== -->
 <section id="visuals" class="panel">
   <div class="grid">
-
-    <!-- 4 Food Tests -->
     <div class="card">
-      <h2>🧪 Unit 3: 4 Chemical Food Tests (HIGH YIELD!)</h2>
+      <h2>🧪 Unit 3: 4 Chemical Food Tests</h2>
       <table>
         <tr><th>Test</th><th>Detects</th><th>Positive Color</th></tr>
         <tr><td><strong>Benedict's</strong> (+ heat)</td><td>Glucose (simple sugar)</td><td><span class="tag t-orange">Orange / Red</span></td></tr>
@@ -183,68 +206,64 @@
       </table>
     </div>
 
-    <!-- Tonicity Visual SVG -->
     <div class="card">
-      <h2>💧 Unit 4: Osmosis & Tonicity (Station 9!)</h2>
+      <h2>💧 Unit 4: Osmosis &amp; Tonicity (Station 9)</h2>
       <div class="visual-box" style="flex-direction:row;justify-content:space-around;text-align:center;flex-wrap:wrap">
         <div>
-          <svg width="86" height="86" viewBox="0 0 100 100">
+          <svg width="82" height="82" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="38" fill="#164e63" stroke="#38bdf8" stroke-width="4"/>
             <text x="50" y="47" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">H₂O IN</text>
             <text x="50" y="63" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">SWELLS</text>
           </svg>
           <div style="font-weight:800;color:var(--blue)">HYPOTONIC</div>
-          <div style="font-size:.76rem;color:var(--muted)">Pure H₂O outside<br>Animal: <strong>Lyses</strong><br>Plant: <strong>Turgid</strong> (ideal)</div>
+          <div style="font-size:.75rem;color:var(--muted)">Animal: <strong>Lyses</strong><br>Plant: <strong>Turgid</strong></div>
         </div>
         <div>
-          <svg width="86" height="86" viewBox="0 0 100 100">
+          <svg width="82" height="82" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="30" fill="#1e293b" stroke="#22c55e" stroke-width="4"/>
             <text x="50" y="54" text-anchor="middle" fill="#bbf7d0" font-size="11" font-weight="bold">EQUAL</text>
           </svg>
           <div style="font-weight:800;color:var(--green)">ISOTONIC</div>
-          <div style="font-size:.76rem;color:var(--muted)">Same solute<br>No net change<br>Animal: <strong>Normal</strong></div>
+          <div style="font-size:.75rem;color:var(--muted)">No net change<br>Animal: <strong>Normal</strong></div>
         </div>
         <div>
-          <svg width="86" height="86" viewBox="0 0 100 100">
+          <svg width="82" height="82" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="22" fill="#450a0a" stroke="#f87171" stroke-width="4"/>
             <text x="50" y="48" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="bold">H₂O OUT</text>
             <text x="50" y="61" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">SHRINKS</text>
           </svg>
           <div style="font-weight:800;color:var(--red)">HYPERTONIC</div>
-          <div style="font-size:.76rem;color:var(--muted)">Salty outside<br>Animal: <strong>Shrivels</strong><br>Plant: <strong>Plasmolysis</strong></div>
+          <div style="font-size:.75rem;color:var(--muted)">Animal: <strong>Shrivels</strong><br>Plant: <strong>Plasmolysis</strong></div>
         </div>
       </div>
-      <div style="font-size:.82rem;color:var(--amber)"><strong>Memory Trick:</strong> Water ALWAYS chases the higher solute ("salt sucks")! HYPO = swells like a HIPPO!</div>
+      <div style="font-size:.82rem;color:var(--amber)"><strong>Rule:</strong> Water chases higher solute ("salt sucks"). HYPO = swells like a HIPPO!</div>
     </div>
 
-    <!-- Dehydration vs Hydrolysis -->
     <div class="card">
-      <h2>🔗 Unit 3: Dehydration Synthesis vs. Hydrolysis (Station 4)</h2>
+      <h2>🧬 Unit 3: 4 Macromolecules + DNA vs. RNA</h2>
+      <table>
+        <tr><th>Polymer</th><th>Monomer</th><th>Key Facts</th></tr>
+        <tr><td><strong>Carbs</strong> (1:2:1 CHO)</td><td>Monosaccharide</td><td>1st energy source; Starch (plant), Glycogen (animal), Cellulose (wall)</td></tr>
+        <tr><td><strong>Lipids</strong> (CHO)</td><td>Glycerol + Fatty acids</td><td>Hydrophobic; Triglycerides, Phospholipids, Steroids (4 rings!)</td></tr>
+        <tr><td><strong>Proteins</strong> (CHON)</td><td>Amino acids</td><td>Enzymes, 4 folding levels (1°→4°), denatured by heat/pH</td></tr>
+        <tr><td><strong>Nucleic Acids</strong> (CHONP)</td><td>Nucleotides</td><td><strong>DNA</strong> (deoxyribose, A-T-C-G) · <strong>RNA</strong> (ribose, A-<strong>U</strong>-C-G)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>🔗 Unit 3: Dehydration vs. Hydrolysis &amp; Water</h2>
       <table>
         <tr><th>Dehydration Synthesis</th><th>Hydrolysis</th></tr>
-        <tr><td><strong>BUILDS</strong> polymers from monomers</td><td><strong>BREAKS</strong> polymers into monomers</td></tr>
-        <tr><td><strong>PRODUCES</strong> H₂O (removes -H & -OH)</td><td><strong>USES</strong> H₂O (adds -H & -OH)</td></tr>
-        <tr><td>Amino acids → Protein<br>Glycerol + Fatty Acids → Fat</td><td>Polysaccharide → Monosaccharides<br>Nucleic acid → Nucleotides</td></tr>
+        <tr><td><strong>BUILDS</strong> polymers (monomer → polymer)</td><td><strong>BREAKS</strong> polymers (polymer → monomer)</td></tr>
+        <tr><td><strong>PRODUCES H₂O</strong> (-H and -OH form water)</td><td><strong>USES H₂O</strong> (water splits bonds)</td></tr>
       </table>
+      <div style="font-size:.83rem;color:var(--muted)"><strong>Water (Polar + H-bonds):</strong> Cohesion, Adhesion, High Specific Heat, Evaporative Cooling, Ice Floats (less dense crystal lattice), Universal Solvent.</div>
     </div>
 
-    <!-- 4 Macromolecules -->
     <div class="card">
-      <h2>🧬 Unit 3: 4 Macromolecules (Station 5)</h2>
-      <table>
-        <tr><th>Polymer</th><th>Monomer</th><th>Main Job / Examples</th></tr>
-        <tr><td><strong>Carbs</strong> (CHO)</td><td>Monosaccharide (glucose)</td><td>Quick energy (starch/glycogen), structure (cellulose)</td></tr>
-        <tr><td><strong>Lipids</strong> (CHO)</td><td>Glycerol + Fatty acids</td><td>Long-term energy, membranes (phospholipids), steroids</td></tr>
-        <tr><td><strong>Proteins</strong> (CHON)</td><td>Amino acids</td><td>Enzymes, structure, transport (4 folding levels!)</td></tr>
-        <tr><td><strong>Nucleic Acids</strong> (CHONP)</td><td>Nucleotides</td><td>Genetic info (DNA & RNA)</td></tr>
-      </table>
-    </div>
-
-    <!-- 10% Energy Pyramid + Trophic Cascades -->
-    <div class="card">
-      <h2>🌿 Unit 2: 10% Rule & Trophic Cascades (Station 2)</h2>
+      <h2>🌿 Unit 2: 10% Pyramid, Cascades &amp; Cycles</h2>
       <div class="visual-box" style="align-items:center">
-        <svg width="260" height="120" viewBox="0 0 260 120">
+        <svg width="250" height="114" viewBox="0 0 260 120">
           <polygon points="130,6 245,114 15,114" fill="#172554" stroke="#22c55e" stroke-width="2.5"/>
           <line x1="92" y1="42" x2="168" y2="42" stroke="#334155" stroke-width="1.5"/>
           <line x1="62" y1="68" x2="198" y2="68" stroke="#334155" stroke-width="1.5"/>
@@ -254,66 +273,53 @@
           <text x="130" y="84" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">Primary: 100,000 kcal</text>
           <text x="130" y="108" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">Producers: 1,000,000 kcal</text>
         </svg>
-        <div style="font-size:.82rem;color:var(--muted);text-align:center">90% lost as <strong>HEAT</strong> at every step · Only <strong>10%</strong> moves up!<br><strong>Trophic Cascade:</strong> Predator (−) → Herbivore (−) → Plants = <strong>(+) indirect boost</strong> to plants!</div>
+        <div style="font-size:.81rem;color:var(--muted);text-align:center"><strong>Cycles:</strong> Carbon (photosynthesis/respiration/fossil fuels) · Nitrogen (bacteria fix N₂) · <strong>Phosphorus (NO gas phase!)</strong> · Water.</div>
       </div>
     </div>
 
-    <!-- Cell Types (Station 6) -->
     <div class="card">
-      <h2>🧫 Unit 4: Prok vs. Animal vs. Plant (Station 6)</h2>
+      <h2>🧫 Unit 4: Cell Structures, Pathway &amp; Microscopes</h2>
       <table>
         <tr><th>Category</th><th>Key Structures</th></tr>
         <tr><td><span class="tag t-green">ALL 3</span></td><td>Plasma membrane, Ribosomes, Cytoskeleton, DNA</td></tr>
         <tr><td><span class="tag t-blue">Plant ONLY</span></td><td><strong>Chloroplast, Central vacuole</strong> (+ Cell wall w/ Prok)</td></tr>
         <tr><td><span class="tag t-orange">Animal ONLY</span></td><td><strong>Centriole</strong> (+ Flagellum w/ Prok)</td></tr>
-        <tr><td><span class="tag t-purple">Euk ONLY</span></td><td>Nucleus, ER, Golgi, Mitochondria, Lysosome, Peroxisome</td></tr>
       </table>
-    </div>
-
-  </div>
-</section>
-
-<!-- ==================== TAB 3: BIO RAPID-FIRE QUIZ ==================== -->
-<section id="quiz" class="panel">
-  <div class="quiz-box card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span id="q-num" style="color:var(--amber);font-weight:800">Question 1 of 15</span>
-      <span id="q-score" style="color:var(--green);font-weight:800">Score: 0 / 0</span>
-    </div>
-    <div id="q-text" style="font-size:1.15rem;font-weight:800;margin-top:6px"></div>
-    <div id="q-opts"></div>
-    <div id="q-exp" style="margin-top:10px;font-size:.9rem;color:var(--muted);display:none"></div>
-    <div class="btn-row" style="margin-top:12px">
-      <button class="btn green" id="q-next" style="display:none" onclick="nextQ()">Next Question →</button>
-      <button class="btn" onclick="resetQuiz()">🔄 Restart Quiz</button>
+      <div style="font-size:.82rem;color:var(--muted)"><strong>Export Pathway:</strong> Rough ER → Vesicle → Golgi → Plasma Membrane.<br><strong>Microscope Math:</strong> <code>Cell Size = FOV ÷ (# of cells across)</code>.<br><strong>Taxonomic Ranks:</strong> <strong>D</strong>ear <strong>K</strong>ing <strong>P</strong>hilip <strong>C</strong>ame <strong>O</strong>ver <strong>F</strong>or <strong>G</strong>ood <strong>S</strong>oup.</div>
     </div>
   </div>
 </section>
 
-<!-- ==================== TAB 4: FAITH 5-MIN CRASH SHEET ==================== -->
+<!-- ==================== TAB 3: FAITH 5-MIN CRASH SHEET ==================== -->
 <section id="faith" class="panel">
   <div class="grid">
     <div class="card">
       <h2>✝️ Units 1–5 Must-Know Facts (8:00 AM · Need 86%+)</h2>
-      <div class="essay-item"><strong>Unit 1 (Dignity):</strong> <em>Imago Dei</em> = made in God's image → dignity is built-in (can't be earned or lost). Salvation is God's free gift; Paschal Mystery = suffering, death, resurrection, ascension.</div>
-      <div class="essay-item"><strong>Unit 2 (Viatorians):</strong> <strong>Lyon, France</strong> — Fr. Louis Querbes (priest), St. Viator (catechist), St. Just (bishop). Viatorians today = priests, brothers, lay associates (men & women). Become Church member via <strong>Baptism</strong>.</div>
-      <div class="essay-item"><strong>Unit 3 (Faith & Reason):</strong> St. Augustine: <em>"Our hearts are restless until they rest in You."</em> Objective truth (true for all) vs. subjective (opinion). Faith & reason/science work together (Principle of Non-Contradiction). Trinity = Father (Creator), Son (Redeemer), Holy Spirit (Sanctifier).</div>
-      <div class="essay-item"><strong>Unit 4 (Catholic Imagination):</strong> 7 Sacraments = visible signs of invisible grace: <strong>Initiation</strong> (Baptism, Confirmation, Eucharist), <strong>Healing</strong> (Reconciliation, Anointing of the Sick), <strong>Service</strong> (Matrimony, Holy Orders). God uses physical matter (water, bread, wine, oil).</div>
-      <div class="essay-item"><strong>Unit 5 (Salvation History):</strong> Free will lets us choose love. Covenants: <strong>Adam, Noah, Abraham, Moses, David</strong> → fulfilled in Jesus. Pentecost = Holy Spirit empowers Apostles. Paschal Mystery made present in Liturgy/Eucharist.</div>
+      <div class="essay-item"><strong>Unit 1 (Dignity):</strong> <em>Imago Dei</em> = made in God's image → dignity can't be earned or lost. Salvation is God's free gift; Paschal Mystery = suffering, death, resurrection, ascension.</div>
+      <div class="essay-item"><strong>Unit 2 (Viatorians):</strong> <strong>Lyon, France</strong> — Fr. Querbes (priest), St. Viator (catechist), St. Just (bishop). Viatorians today = priests, brothers, lay associates (men &amp; women). Join Church via <strong>Baptism</strong>.</div>
+      <div class="essay-item"><strong>Unit 3 (Faith &amp; Reason):</strong> St. Augustine: <em>"Our hearts are restless until they rest in You."</em> Objective vs. subjective truth; Faith &amp; reason/science work together (Non-Contradiction). Trinity = Father, Son, Holy Spirit.</div>
+      <div class="essay-item"><strong>Unit 4 (Catholic Imagination):</strong> 7 Sacraments: <strong>Initiation</strong> (Baptism, Confirmation, Eucharist), <strong>Healing</strong> (Reconciliation, Anointing), <strong>Service</strong> (Matrimony, Holy Orders). Physical matter = water, bread, wine, oil.</div>
+      <div class="essay-item"><strong>Unit 5 (Salvation History):</strong> Free will enables love. Covenants: <strong>Adam, Noah, Abraham, Moses, David</strong> → Jesus. Pentecost = Holy Spirit empowers Apostles. Liturgy/Eucharist makes Paschal Mystery present.</div>
     </div>
-
     <div class="card">
       <h2>✍️ 5 Written Essay Outlines (3-Bullet Answers)</h2>
-      <div class="essay-item"><strong>1. Human Dignity:</strong> <em>Imago Dei</em> gives every person equal worth → Incarnation (God became human) & Paschal Mystery prove our value → treat self and others with respect regardless of status.</div>
-      <div class="essay-item"><strong>2. Community & Discipleship:</strong> Viatorian hospitality welcomes everyone (esp. those on the margins) → we share Jesus through everyday kindness, inclusion, and service, not just words.</div>
-      <div class="essay-item"><strong>3. Faith & Reason:</strong> Faith isn't blind — reason observes creation and truth while faith trusts God's revelation → together they answer both "how" (science) and "why" (meaning/purpose).</div>
-      <div class="essay-item"><strong>4. Holy Spirit & Multiple Intelligences in Mass:</strong> Holy Spirit works through our unique gifts → Mass engages all intelligences: music (musical), Scripture/homily (linguistic), standing/kneeling/Sign of Peace (kinesthetic/interpersonal), stained glass/candles (visual), reflection (intrapersonal).</div>
-      <div class="essay-item"><strong>5. Salvation History:</strong> God's story didn't stop in the Bible → we actively participate today by using free will to love, participating in the Sacraments/Eucharist, and continuing Jesus' mission of justice and mercy.</div>
+      <div class="essay-item"><strong>1. Human Dignity:</strong> <em>Imago Dei</em> → Incarnation &amp; Paschal Mystery prove infinite worth → respect self &amp; others unconditionally.</div>
+      <div class="essay-item"><strong>2. Community &amp; Discipleship:</strong> Viatorian hospitality welcomes everyone (esp. marginalized) → share Jesus through everyday kindness &amp; inclusion.</div>
+      <div class="essay-item"><strong>3. Faith &amp; Reason:</strong> Reason studies creation/science ("how"); faith trusts revelation ("why") → they complement, never contradict.</div>
+      <div class="essay-item"><strong>4. Holy Spirit &amp; Multiple Intelligences in Mass:</strong> Spirit works through our gifts → Mass hits music (musical), Scripture (linguistic), standing/Sign of Peace (kinesthetic/interpersonal), art/candles (visual), reflection (intrapersonal).</div>
+      <div class="essay-item"><strong>5. Salvation History:</strong> God's story continues today → we participate through free will, Sacraments/Eucharist, and living Jesus' mission of justice &amp; mercy.</div>
     </div>
   </div>
 </section>
 
 <script>
+const allCards = [{"cat": "u1", "src": "core", "v": "🌻", "f": "A sunflower turns toward sunlight throughout the day. Which characteristic of life is this?", "b": "Response to environment", "h": "Station 1: Regulation = internal salt/water balance; Adaptation = multi-generation evolution.", "o": ["Regulation (homeostasis)", "Response to environment", "Evolutionary adaptation", "Growth and development"], "a": 1}, {"cat": "u1", "src": "core", "v": "🐟", "f": "A marine fish actively maintains constant salt and water balance in its body fluids. Which characteristic of life?", "b": "Regulation (homeostasis)", "h": "Station 1: Maintaining stable internal conditions despite external changes = Regulation.", "o": ["Energy processing", "Response to environment", "Regulation (homeostasis)", "Order"], "a": 2}, {"cat": "u1", "src": "core", "v": "🦠", "f": "Which pairing correctly distinguishes the two prokaryotic domains?", "b": "Bacteria = widespread/diverse · Archaea = extreme environments", "h": "Station 10: Both Bacteria and Archaea are prokaryotic (no nucleus); Eukarya has a nucleus.", "o": ["Bacteria = extreme environments · Archaea = widespread", "Bacteria = widespread/diverse · Archaea = extreme environments", "Bacteria = eukaryotic · Archaea = prokaryotic", "Bacteria = multicellular · Archaea = unicellular"], "a": 1}, {"cat": "u1", "src": "core", "v": "🍄", "f": "Which Eukarya kingdom consists of multicellular or unicellular heterotrophs that absorb nutrients by decomposing dead matter?", "b": "Fungi", "h": "Station 10: Fungi (molds, yeasts, mushrooms) decompose; Animalia ingests; Plantae photosynthesizes.", "o": ["Protista", "Plantae", "Fungi", "Archaea"], "a": 2}, {"cat": "u1", "src": "core", "v": "📊", "f": "In a controlled experiment testing how fertilizer mass affects plant height, what goes on the X-axis and Y-axis?", "b": "X-axis = fertilizer mass (IV) · Y-axis = plant height (DV)", "h": "DRY MIX: Dependent/Responding = Y-axis; Manipulated/Independent = X-axis.", "o": ["X-axis = plant height (IV) · Y-axis = fertilizer mass (DV)", "X-axis = fertilizer mass (IV) · Y-axis = plant height (DV)", "X-axis = control group · Y-axis = constants", "X-axis = fertilizer mass (DV) · Y-axis = plant height (IV)"], "a": 1}, {"cat": "u1", "src": "core", "v": "📏", "f": "Convert 0.45 kilograms to grams AND 350 milliliters to liters:", "b": "450 g and 0.35 L", "h": "1 kg = 1,000 g (×1000); 1 L = 1,000 mL (÷1000).", "o": ["45 g and 3.5 L", "450 g and 0.35 L", "4,500 g and 0.035 L", "450 g and 3.5 L"], "a": 1}, {"cat": "u2", "src": "core", "v": "🐆", "f": "In a trophic cascade (Jaguar → Iguana → Jungle Plants), removing jaguars causes what direct and indirect effects?", "b": "Iguanas increase (+), so jungle plants decrease (−)", "h": "Station 2: Jaguars normally suppress iguanas (−), which indirectly protects plants (+). Removing jaguars reverses both!", "o": ["Iguanas decrease (−) and jungle plants increase (+)", "Iguanas increase (+), so jungle plants decrease (−)", "Both iguanas and jungle plants decrease (−)", "Iguanas stay constant while plants increase (+)"], "a": 1}, {"cat": "u2", "src": "core", "v": "🔺", "f": "Producers capture 1,000,000 kcal of solar energy. Approximately how much energy reaches Tertiary Consumers, and where does the rest go?", "b": "1,000 kcal; ~90% is lost as heat at each trophic transfer", "h": "1,000,000 (Prod) → 100,000 (1°) → 10,000 (2°) → 1,000 (3°).", "o": ["10,000 kcal; 90% is recycled back to producers", "1,000 kcal; ~90% is lost as heat at each trophic transfer", "100,000 kcal; 90% is stored in decomposers", "100 kcal; 90% is destroyed during cellular respiration"], "a": 1}, {"cat": "u2", "src": "core", "v": "🦦", "f": "Why are sea otters classified as a keystone species in Pacific kelp forests?", "b": "They prey on sea urchins; without otters, urchins overgraze and collapse the kelp forest", "h": "Keystone species have a disproportionately large effect relative to their abundance.", "o": ["They are the most abundant primary producer in the kelp forest", "They prey on sea urchins; without otters, urchins overgraze and collapse the kelp forest", "They fix atmospheric nitrogen for kelp roots", "They are an invasive predator that outcompetes native fish"], "a": 1}, {"cat": "u2", "src": "core", "v": "🌋", "f": "A wildfire burns a forest down to ash, leaving soil intact. Which type of succession follows, and why is it faster?", "b": "Secondary succession — soil, seeds, and microbes are already present", "h": "Primary succession starts on bare rock/lava with NO soil (needs lichens/mosses first).", "o": ["Primary succession — ash creates new rock faster than lava", "Secondary succession — soil, seeds, and microbes are already present", "Primary succession — climax trees regrow directly from rock", "Secondary succession — pioneer lichens must first weather rock into soil"], "a": 1}, {"cat": "u2", "src": "core", "v": "🏠", "f": "Two bird species live in the exact same spruce tree, but one feeds on top branches and one on lower branches. This means they share a __ but have different __:", "b": "Same habitat; different ecological niches", "h": "Habitat = address; Niche = job/role (resource partitioning reduces competition).", "o": ["Same niche; different habitats", "Same habitat; different ecological niches", "Same trophic level; different biomes", "Same abiotic factor; different ecosystems"], "a": 1}, {"cat": "u2", "src": "core", "v": "♻️", "f": "Which biogeochemical cycle does NOT have a major atmospheric gas phase?", "b": "Phosphorus cycle", "h": "Water, Carbon (CO₂), and Nitrogen (N₂) all cycle through the atmosphere; Phosphorus stays in rocks/soil/water/organisms.", "o": ["Carbon cycle", "Nitrogen cycle", "Phosphorus cycle", "Water cycle"], "a": 2}, {"cat": "u3", "src": "core", "v": "🟠", "f": "An unknown liquid turns ORANGE-RED after heating with Benedict's solution, stays amber with Iodine, and stays blue with Biuret. What does it contain?", "b": "Simple reducing sugars (glucose) only", "h": "Benedict's (+ heat) = glucose (orange/red); Iodine = starch (blue-black); Biuret = protein (violet).", "o": ["Starch and protein", "Simple reducing sugars (glucose) only", "Protein and lipids", "Polysaccharides (starch) only"], "a": 1}, {"cat": "u3", "src": "core", "v": "🟣", "f": "Which combination of reagent and positive color confirms the presence of PROTEIN?", "b": "Biuret reagent → violet / purple", "h": "Biuret starts blue and turns violet/purple when peptide bonds are present.", "o": ["Benedict's solution → violet / purple", "Iodine (Lugol's) → blue-black", "Biuret reagent → violet / purple", "Brown paper → translucent spot"], "a": 2}, {"cat": "u3", "src": "core", "v": "💧", "f": "Which property of water allows trees to pull water upward from roots to leaves against gravity, and what bond causes it?", "b": "Cohesion & adhesion, caused by hydrogen bonds between polar water molecules", "h": "Cohesion = water-to-water; Adhesion = water-to-xylem wall; both come from H-bonds.", "o": ["High specific heat, caused by ionic bonds", "Cohesion & adhesion, caused by hydrogen bonds between polar water molecules", "Evaporative cooling, caused by nonpolar covalent bonds", "Density of ice, caused by peptide bonds"], "a": 1}, {"cat": "u3", "src": "core", "v": "🔗", "f": "During digestion, starch is broken into individual glucose molecules. What reaction is this, and what happens to water?", "b": "Hydrolysis — water is consumed (split into -H and -OH to break bonds)", "h": "Station 4: Dehydration synthesis BUILDS polymers and RELEASES water; Hydrolysis BREAKS polymers and USES water.", "o": ["Dehydration synthesis — water is produced as a by-product", "Hydrolysis — water is consumed (split into -H and -OH to break bonds)", "Dehydration synthesis — water is consumed to break bonds", "Hydrolysis — water is produced when monomers join"], "a": 1}, {"cat": "u3", "src": "core", "v": "🍞", "f": "Match each polysaccharide to its exact biological role (Station 5):", "b": "Glycogen = animal storage · Starch = plant storage · Cellulose = plant cell wall structure", "h": "All three are glucose polymers, differing in bonding and branching.", "o": ["Starch = animal storage · Glycogen = plant storage · Cellulose = energy fuel", "Glycogen = animal storage · Starch = plant storage · Cellulose = plant cell wall structure", "Cellulose = animal storage · Starch = plant structure · Glycogen = disaccharide", "Glycogen = plant structure · Cellulose = plant storage · Starch = animal storage"], "a": 1}, {"cat": "u3", "src": "core", "v": "🧪", "f": "Solution A has pH 4 and Solution B has pH 6. How do their H⁺ ion concentrations compare?", "b": "Solution A is 100× more acidic (100× more H⁺) than Solution B", "h": "pH is logarithmic (base 10): 2 pH units = 10² = 100× difference; lower pH = more H⁺.", "o": ["Solution A is 2× more acidic than Solution B", "Solution B is 100× more acidic than Solution A", "Solution A is 100× more acidic (100× more H⁺) than Solution B", "Solution A is 20× more basic than Solution B"], "a": 2}, {"cat": "u3", "src": "core", "v": "🧬", "f": "Why does extreme heat or wrong pH destroy an enzyme's ability to function?", "b": "It disrupts hydrogen/ionic bonds, denaturing the protein's 3D shape (active site)", "h": "Structure determines function! Denaturation unfolds 2°/3°/4° structure without breaking peptide bonds.", "o": ["It converts amino acids into monosaccharides", "It disrupts hydrogen/ionic bonds, denaturing the protein's 3D shape (active site)", "It increases the enzyme's surface-area-to-volume ratio", "It turns phospholipids into saturated fats"], "a": 1}, {"cat": "u4", "src": "core", "v": "🔬", "f": "A microscope field of view (FOV) is 2.0 mm (2,000 µm) wide, and 8 identical cells fit end-to-end across it. What is the estimated length of 1 cell?", "b": "0.25 mm (250 µm)", "h": "Cell size = FOV ÷ number of cells = 2.0 / 8 = 0.25 mm = 250 µm.", "o": ["16.0 mm (16,000 µm)", "0.25 mm (250 µm)", "4.0 mm (4,000 µm)", "0.125 mm (125 µm)"], "a": 1}, {"cat": "u4", "src": "core", "v": "🔎", "f": "Which microscope is best for viewing the detailed 3D exterior surface of a dead insect, vs. internal cross-sections of organelles?", "b": "SEM = 3D surface · TEM = thin internal ultrastructure", "h": "Light microscopes can view living cells; SEM & TEM require dead/prepared specimens.", "o": ["TEM = 3D surface · SEM = internal cross-section", "Light microscope = 3D electron surface · TEM = living cells", "SEM = 3D surface · TEM = thin internal ultrastructure", "SEM = living cells · Light microscope = internal organelle ultrastructure"], "a": 2}, {"cat": "u4", "src": "core", "v": "🧱", "f": "Which set of structures is present in ALL THREE: prokaryotic, plant, and animal cells (Station 6)?", "b": "Plasma membrane, ribosomes, cytoskeleton, and DNA", "h": "Prokaryotes lack a nucleus and all membrane-bound organelles (no ER, Golgi, mitochondria).", "o": ["Nucleus, plasma membrane, ribosomes, and cell wall", "Plasma membrane, ribosomes, cytoskeleton, and DNA", "Cell wall, ribosomes, mitochondria, and DNA", "Plasma membrane, Rough ER, ribosomes, and lysosomes"], "a": 1}, {"cat": "u4", "src": "core", "v": "📦", "f": "Trace the exact pathway of a digestive protein synthesized for export OUTSIDE the cell:", "b": "Rough ER ribosome → transport vesicle → Golgi apparatus → secretory vesicle → plasma membrane (exocytosis)", "h": "Station 7: Rough ER makes/folds protein → vesicles carry to Golgi → Golgi modifies & ships out.", "o": ["Smooth ER → lysosome → Golgi → plasma membrane", "Nucleolus → mitochondria → Rough ER → exocytosis", "Rough ER ribosome → transport vesicle → Golgi apparatus → secretory vesicle → plasma membrane (exocytosis)", "Golgi apparatus → Rough ER → transport vesicle → phagocytosis"], "a": 2}, {"cat": "u4", "src": "core", "v": "⚡", "f": "Which evidence BEST supports the Endosymbiont Theory for mitochondria and chloroplasts?", "b": "Both have double membranes, their own circular DNA, and their own ribosomes", "h": "They resemble ancient free-living prokaryotes engulfed by an ancestral eukaryote.", "o": ["Both are made of cellulose and found only in plants", "Both have double membranes, their own circular DNA, and their own ribosomes", "Both perform exocytosis and contain digestive enzymes", "Both are connected directly to the nuclear envelope"], "a": 1}, {"cat": "u4", "src": "core", "v": "🔋", "f": "A cell pumps Na⁺ ions from an area of LOW concentration inside the cell to HIGH concentration outside. What transport is this?", "b": "Active transport (requires ATP and a transport protein)", "h": "Station 8: Moving AGAINST the concentration gradient (low → high) ALWAYS requires ATP!", "o": ["Facilitated diffusion (passive, no ATP)", "Osmosis (water across membrane)", "Active transport (requires ATP and a transport protein)", "Simple diffusion (high → low)"], "a": 2}, {"cat": "u4", "src": "core", "v": "🚪", "f": "Glucose is too large/polar to cross the phospholipid bilayer directly, so it moves from HIGH to LOW concentration through a channel protein without ATP. This is:", "b": "Facilitated diffusion", "h": "Station 8: High → low = passive (no ATP); needs a protein channel = facilitated diffusion.", "o": ["Active transport", "Simple diffusion", "Facilitated diffusion", "Receptor-mediated endocytosis"], "a": 2}, {"cat": "u4", "src": "core", "v": "🍽️", "f": "A white blood cell engulfs an entire bacterium by wrapping its membrane around it. Which bulk transport process is this?", "b": "Phagocytosis (\"cell eating\")", "h": "Station 8: Phago = solid/bacteria; Pino = fluid droplets; Exocytosis = dumping out.", "o": ["Pinocytosis (\"cell drinking\")", "Exocytosis", "Phagocytosis (\"cell eating\")", "Facilitated diffusion"], "a": 2}, {"cat": "u4", "src": "core", "v": "🎈", "f": "An animal red blood cell AND a plant Elodea cell are both dropped into distilled (pure) water. What happens to each?", "b": "Water enters both → animal cell LYSES (bursts); plant cell becomes TURGID (firm)", "h": "Station 9: Pure water is HYPOTONIC. Plant cell wall prevents bursting!", "o": ["Water leaves both → animal shrivels; plant undergoes plasmolysis", "Water enters both → animal cell LYSES (bursts); plant cell becomes TURGID (firm)", "Water enters animal cell only; plant cell stays isotonic", "Both cells burst because distilled water dissolves cell walls"], "a": 1}, {"cat": "u4", "src": "core", "v": "🧂", "f": "A plant cell is placed in concentrated salt water. Which direction does water move, what is the solution called, and what happens to the cell?", "b": "Water leaves the cell · Hypertonic solution · Plasmolysis (membrane pulls away from cell wall)", "h": "Station 9: Higher solute outside = hypertonic → water exits → plasmolysis.", "o": ["Water enters the cell · Hypotonic solution · Turgid", "Water leaves the cell · Hypertonic solution · Plasmolysis (membrane pulls away from cell wall)", "Water leaves the cell · Hypotonic solution · Lysis", "No net movement · Isotonic solution · Flaccid"], "a": 1}, {"cat": "u4", "src": "core", "v": "📐", "f": "Why are cells microscopic instead of the size of a basketball?", "b": "Smaller cells have a higher surface-area-to-volume (SA:V) ratio for faster diffusion of nutrients and waste", "h": "Volume (r³) grows much faster than surface area (r²), starving large cells.", "o": ["Larger cells have a higher SA:V ratio which leaks too much ATP", "Smaller cells have a higher surface-area-to-volume (SA:V) ratio for faster diffusion of nutrients and waste", "DNA can only replicate in cells with low surface area", "Phospholipid bilayers cannot form around volumes larger than 10 µm"], "a": 1}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/4acb5115-3e38-44c1-bd31-1fb3114e29d6", "f": "[Kahoot #1] A single carbohydrate monomer is called?", "b": "monosaccharide", "h": "Official Ms. Nicolau Kahoot Review Question #1.", "o": ["disaccharide", "monosaccharide", "polysaccharide", "sugar"], "a": 1}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #2] a carbohydrate made from many monomers is called a?", "b": "polysaccharide", "h": "Official Ms. Nicolau Kahoot Review Question #2.", "o": ["disaccharide", "monosaccharide", "polysaccharide", "monomer"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #3] The organic compound used first for energy is?", "b": "carbohydrates", "h": "Official Ms. Nicolau Kahoot Review Question #3.", "o": ["lipids", "proteins", "nucleic acids", "carbohydrates"], "a": 3}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #4] What type of reaction joins monomers together?", "b": "dehydration synthesis", "h": "Official Ms. Nicolau Kahoot Review Question #4.", "o": ["hydrolysis", "condenstaion", "dehydration synthesis", "chemical"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #5] many monomers joined together to form one macromolecule is called?", "b": "a polymer", "h": "Official Ms. Nicolau Kahoot Review Question #5.", "o": ["a monomer", "a polymer", "a lipid", "a molecule"], "a": 1}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #6] Organic molecules all contain which atom?", "b": "carbon", "h": "Official Ms. Nicolau Kahoot Review Question #6.", "o": ["hydrogen", "oxygen", "carbon", "nigrogen"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #7] Which of the following is not a polysaccharide?", "b": "steroids", "h": "Official Ms. Nicolau Kahoot Review Question #7.", "o": ["steroids", "starch", "cellulose", "glycogen"], "a": 0}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #8] What type of reaction breaks monomers apart?", "b": "hydrolysis", "h": "Official Ms. Nicolau Kahoot Review Question #8.", "o": ["hydrolysis", "condenstaion", "dehydration synthesis", "chemical"], "a": 0}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/cfd08cba-8948-4000-8619-c303fc5e97b3", "f": "[Kahoot #9] The picture below represents the general structure of what type of macromolecule?", "b": "steroid", "h": "Official Ms. Nicolau Kahoot Review Question #9.", "o": ["steroid", "triglyceride", "phospholipid", "fat"], "a": 0}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #10] Molecules that mix with water are called?", "b": "hydrophillic", "h": "Official Ms. Nicolau Kahoot Review Question #10.", "o": ["hydrophobic", "hydrophillic"], "a": 1}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #11] The monomer of a protein is called a(n)?", "b": "amino acid", "h": "Official Ms. Nicolau Kahoot Review Question #11.", "o": ["monosaccharide", "fatty acid", "nucleotide", "amino acid"], "a": 3}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #12] The monomer of a nucleic acid is called a(n)?", "b": "nucleotide", "h": "Official Ms. Nicolau Kahoot Review Question #12.", "o": ["monosaccharide", "fatty acid", "nucleotide", "amino acid"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #13] This macromolecule is made of only carbon hydrogen and oxygen in an 1:2:1 ratio", "b": "Carbohydrates", "h": "Official Ms. Nicolau Kahoot Review Question #13.", "o": ["Proteins", "Nucleic acids", "Carbohydrates", "Lipids"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #14] Which base is only found in RNA", "b": "uracil", "h": "Official Ms. Nicolau Kahoot Review Question #14.", "o": ["thymine", "adinine", "guanine", "uracil"], "a": 3}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #15] What sugar is found in DNA?", "b": "deoxyribose", "h": "Official Ms. Nicolau Kahoot Review Question #15.", "o": ["deoxyribose", "ribose"], "a": 0}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #16] A cell with ribosomes, endoplasmic reticulum, chloroplasts, and a cell wall would have to be a", "b": "plant cell", "h": "Official Ms. Nicolau Kahoot Review Question #16.", "o": ["bacterium", "animal cell", "plant cell", "prokaryotic algae"], "a": 2}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #17] As cell size increases, the", "b": "SA/V ratio decreases making the cell less efficient", "h": "Official Ms. Nicolau Kahoot Review Question #17.", "o": ["SA/V ratio decreases making the cell less efficient", "SA/V ratio decreases making the cell more efficient", "SA/V ratio increases making the cell less efficient", "SA/V ratio increases making the cell more efficient"], "a": 0}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #18] Cells that lack a membrane bound nucleus are", "b": "prokaryotic cells", "h": "Official Ms. Nicolau Kahoot Review Question #18.", "o": ["plant cells", "prokaryotic cells", "animal cells", "eukaryotic cells"], "a": 1}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #19] What is the magnification when using a microscope with an objective  10X and an ocular of 10X?", "b": "100 times", "h": "Official Ms. Nicolau Kahoot Review Question #19.", "o": ["10 times", "100 times", "1000 times", "10000 times"], "a": 1}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/b95dd2b0-42ed-4358-8a91-c9da0b046500", "f": "[Kahoot #20] What is the name of the part indicated in the picture?", "b": "objective lenses", "h": "Official Ms. Nicolau Kahoot Review Question #20.", "o": ["arm", "base", "stage", "objective lenses"], "a": 3}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/8b41eb7d-979b-439d-a12e-0409cd29858d", "f": "[Kahoot #21] Identify the structure the arrow is pointing to in the cell.", "b": "nucleus", "h": "Official Ms. Nicolau Kahoot Review Question #21.", "o": ["golgi apparatus", "mitochondrion", "nucleus", "rough endoplasmic reticulum"], "a": 2}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/fa1d7551-1293-43cf-9737-b206db8c9c15", "f": "[Kahoot #22] Which structures are unique to the type of cell shown here.", "b": "chloroplasts, central vacuole and cell wall", "h": "Official Ms. Nicolau Kahoot Review Question #22.", "o": ["chloroplasts, nucleus and cell wall", "chloroplasts, central vacuole and cell wall", "central vacuole, nucleus and lysosomes", "centrioles, lysosomes and flagellum"], "a": 1}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/58afbb90-de06-49b4-86b0-62f6c4287328", "f": "[Kahoot #23] What is the function of the structure the arrow is pointing to in the cell?", "b": "energy production", "h": "Official Ms. Nicolau Kahoot Review Question #23.", "o": ["protein synthesis", "regulates the flow of materials into and out of the cell", "used for locomotion", "energy production"], "a": 3}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #24] Ribosomes are an important organelle in cells because they", "b": "produce the proteins needed by the body", "h": "Official Ms. Nicolau Kahoot Review Question #24.", "o": ["carry the genetic information", "produce the proteins needed by the body", "package and ship proteins to other parts of the body", "break down cellular waste so molecules can be reused"], "a": 1}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #25] Which type of molecule forms the cell membrane?", "b": "all of the above", "h": "Official Ms. Nicolau Kahoot Review Question #25.", "o": ["proteins", "cholesterol", "phospholipids", "all of the above"], "a": 3}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #26] Membrane phospholipids", "b": "have hydrophobic tails that face the center of the membrane", "h": "Official Ms. Nicolau Kahoot Review Question #26.", "o": ["have hydrophobic tails that face the center of the membrane", "have hydrophobic tails that face outward", "have kinks in the tails caused by single bonds", "remain fluid because they are tightly packed together"], "a": 0}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #27] We can best characterize the fluid mosaic membrane as _______ floating in a sea of _____", "b": "proteins; lipids", "h": "Official Ms. Nicolau Kahoot Review Question #27.", "o": ["lipids; proteins", "proteins; lipids", "phospholipids; carbohydrates", "fats; water"], "a": 1}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #28] Small, nonpolar, hydrophobic molecules such as carbon dioxide", "b": "easily pass through a membrane's lipid bilayer", "h": "Official Ms. Nicolau Kahoot Review Question #28.", "o": ["easily pass through a membrane's lipid bilayer", "very slowly diffuse through a membrane's lipid bilayer", "require transport proteins to pass through a lipid bilayer", "are actively transported across cell membranes"], "a": 0}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #29] Which of the following is a function of membrane proteins?  Membrane proteins", "b": "all of the choices are membrane protein functions", "h": "Official Ms. Nicolau Kahoot Review Question #29.", "o": ["serve as channels for molecules", "serve as carriers for molecules", "serve as recognition molecules", "all of the choices are membrane protein functions"], "a": 3}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #30] Diffusion does not require the cell to expend ATP.  Diffusion is a type of", "b": "passive transport", "h": "Official Ms. Nicolau Kahoot Review Question #30.", "o": ["exocytosis", "passive transport", "active transport", "endocytosis"], "a": 1}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #31] Osmosis can be defined as", "b": "the diffusion of water across a membrane", "h": "Official Ms. Nicolau Kahoot Review Question #31.", "o": ["the diffusion of water across a membrane", "the diffusion of nonpolar molecules", "active transport across the membrane", "the diffusion of a solute"], "a": 0}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #32] If you were to transfer a saltwater organism into freshwater,", "b": "the cell will swell and burst", "h": "Official Ms. Nicolau Kahoot Review Question #32.", "o": ["the cell will shrink", "salt will be pumped into the cell", "enzymes will flow out of the cell", "the cell will swell and burst"], "a": 3}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #33] Cells placed in a hypertonic solution will", "b": "shrink from water leaving", "h": "Official Ms. Nicolau Kahoot Review Question #33.", "o": ["swell from water entering", "shrink from water leaving", "remain the same size with no movement of water", "swell from solutes entering"], "a": 1}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #34] A cell that has neither a net gain nor a net loss of water when it is immersed in a solution is", "b": "isotonic to its environment", "h": "Official Ms. Nicolau Kahoot Review Question #34.", "o": ["isotonic to its environment", "hypertonic to its environment", "hypotonic to its environment", "metabolically inactive"], "a": 0}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #35] Active transport", "b": "all of the choices are correct", "h": "Official Ms. Nicolau Kahoot Review Question #35.", "o": ["uses ATP as an energy source", "can move solutes against a concentration gradient", "requires the cell to expend energy", "all of the choices are correct"], "a": 3}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #36] The type of active transport where cells bring in nutrients using vesicles is called", "b": "endocytosis", "h": "Official Ms. Nicolau Kahoot Review Question #36.", "o": ["osmosis", "endocytosis", "exocytosis", "diffusion"], "a": 1}, {"cat": "u4", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #37] Plant cells are healthy when they are in a", "b": "hypotonic solution", "h": "Official Ms. Nicolau Kahoot Review Question #37.", "o": ["hypotonic solution", "isotonic solution", "hypertonic solution", "no solution"], "a": 0}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #38] How much energy is is available to the next highest trophic level in a an energy pyramid?", "b": "10%", "h": "Official Ms. Nicolau Kahoot Review Question #38.", "o": ["100%", "50%", "90%", "10%"], "a": 3}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/27019849-06f2-4984-8216-b3d973209489_opt", "f": "[Kahoot #39] Biology is the study of", "b": "Life", "h": "Official Ms. Nicolau Kahoot Review Question #39.", "o": ["Interactions", "Organisms", "Life", "Genetic Information"], "a": 2}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/1b13df9b-e021-4b93-8616-b1b8b469bdb9_opt", "f": "[Kahoot #40] An organism that make its own energy is an", "b": "Autotroph", "h": "Official Ms. Nicolau Kahoot Review Question #40.", "o": ["Heterotroph", "Photosynthesis", "Consumer", "Autotroph"], "a": 3}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/cafdb451-0c2b-4b3c-a7f9-5367da6c3ba9_opt", "f": "[Kahoot #41] Everything living in an area is which Ecological level?", "b": "Community", "h": "Official Ms. Nicolau Kahoot Review Question #41.", "o": ["Population", "Community", "Ecosystem", "Biome"], "a": 1}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/1d5d6ef9-a5f5-4679-9b21-495858aba551_opt", "f": "[Kahoot #42] What interaction is shown in the picture?", "b": "Competition", "h": "Official Ms. Nicolau Kahoot Review Question #42.", "o": ["Symbiosis", "Parasitism", "Competition", "Mutualism"], "a": 2}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/4ba27985-b9d8-4255-aeeb-04eec525e927_opt", "f": "[Kahoot #43] Each step in a food chain or food web is known as a", "b": "Trophic  Level", "h": "Official Ms. Nicolau Kahoot Review Question #43.", "o": ["Ecological Level", "Habitat", "Feed Relationship", "Trophic  Level"], "a": 3}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/8dda2df2-9d7f-4e5e-92a1-950e2cf4070f_opt", "f": "[Kahoot #44] A possible explanation to a questions you are trying to answer.", "b": "Hypothesis", "h": "Official Ms. Nicolau Kahoot Review Question #44.", "o": ["Observation", "5 senses", "Hypothesis", "idea"], "a": 2}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/9dc4d689-2c16-4d69-8506-de411c09bb76_opt", "f": "[Kahoot #45] \"There are two birds on the tree\" is an example of a:", "b": "Quantitative Observation", "h": "Official Ms. Nicolau Kahoot Review Question #45.", "o": ["Qualitative Observation", "Quantitative Observation", "5 senses", "none of the above"], "a": 1}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/718cf0d7-c807-452e-9188-09a9ce885b48_opt", "f": "[Kahoot #46] A pond and all the living and nonliving things in it would make up which ecological level?", "b": "Ecosystem", "h": "Official Ms. Nicolau Kahoot Review Question #46.", "o": ["Population", "Community", "Ecosystem", "Biome"], "a": 2}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/1cbc91b6-07f2-4e59-84fa-977eaa474151_opt", "f": "[Kahoot #47] Something non-living that influences and organism.", "b": "Abiotic Factor", "h": "Official Ms. Nicolau Kahoot Review Question #47.", "o": ["Biotic Factor", "Abiotic Factor", "Independent Variable", "Dependent Variable"], "a": 1}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/6590b285-1737-496e-9f7a-9af5881b4d07", "f": "[Kahoot #48] Which symbiotic relationship is shown by the clown fish and the anenomes?", "b": "Mutualism", "h": "Official Ms. Nicolau Kahoot Review Question #48.", "o": ["Mutualism", "Competition", "Predation", "Parasatism"], "a": 0}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/5d2b2064-91a1-4072-9461-2f12d9f55a9c_opt", "f": "[Kahoot #49] This is the maximum number of individuals an area can hold is the _________________.", "b": "Carrying Capacity", "h": "Official Ms. Nicolau Kahoot Review Question #49.", "o": ["Carrying Capacity", "Logisitic Growth", "Exponential Growth", "Unlimited Resources"], "a": 0}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/0c32ce6e-d87d-4c20-b8ac-a9e4b1f9e5e2_opt", "f": "[Kahoot #50] A food chain or food web must always begin with a ____________.", "b": "Autotroph", "h": "Official Ms. Nicolau Kahoot Review Question #50.", "o": ["Heterotroph", "Consumer", "Carnivore", "Autotroph"], "a": 3}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/47970503-0ac8-4ce7-a9ab-442b6a9648e4_opt", "f": "[Kahoot #51] In the interaction where one organisms hunts, kills, and eats another; the loser is the _____", "b": "Prey", "h": "Official Ms. Nicolau Kahoot Review Question #51.", "o": ["Predator", "Winner", "Prey", "smaller animal"], "a": 2}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/adcf899d-db82-4f87-94f7-450a075d1e26_opt", "f": "[Kahoot #52] Another name for a consumer is a(n)", "b": "heterotroph", "h": "Official Ms. Nicolau Kahoot Review Question #52.", "o": ["autotroph", "eater", "heterotroph", "homeostasis"], "a": 2}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/d1529d63-4713-45e2-9d55-ebf00136faa9_opt", "f": "[Kahoot #53] Which symbiotic relationship is shown in the picture?", "b": "Parasitism", "h": "Official Ms. Nicolau Kahoot Review Question #53.", "o": ["Parasitism", "Competition", "Predation", "Commensalism"], "a": 0}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/8ab010d5-c12f-4f91-94bb-677ed1f8c342_opt", "f": "[Kahoot #54] \"The bird has a red head\" is an example of a ___________", "b": "Qualitative Observation", "h": "Official Ms. Nicolau Kahoot Review Question #54.", "o": ["Quantitative observation", "Qualitative Observation", "5 senses", "Hypothesis"], "a": 1}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/fd3bda38-0c26-40e9-bc7e-9ce2c0a1c381_opt", "f": "[Kahoot #55] Shivering when it is cold is an example of", "b": "Response to Environment", "h": "Official Ms. Nicolau Kahoot Review Question #55.", "o": ["Response to Environment", "Metabolism", "Growth", "Development"], "a": 0}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/dc95c574-c3c5-4f98-ae3b-cb3951e436b2", "f": "[Kahoot #56] Using the food chain in the picture, identify the secondary level consumer.", "b": "Bird", "h": "Official Ms. Nicolau Kahoot Review Question #56.", "o": ["Plant", "Grasshopper", "Bird", "Snake"], "a": 2}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/5aa4e369-162e-4547-b9d7-97fdf3c69346", "f": "[Kahoot #57] The dependent variable changes because of the", "b": "independent variable", "h": "Official Ms. Nicolau Kahoot Review Question #57.", "o": ["controlled variable", "other dependent variable", "independent variable", "constant variable"], "a": 2}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/b6ce4cb2-dd7b-4036-89cd-6eabb23d34ab_opt", "f": "[Kahoot #58] Recorded information taken down during the experiment.", "b": "Data", "h": "Official Ms. Nicolau Kahoot Review Question #58.", "o": ["Hypothesis", "Graph", "Conclusion", "Data"], "a": 3}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/13c8fd1d-f98a-4014-800e-eedfad2416ef_opt", "f": "[Kahoot #59] This links all of the food chains in an ecosystem together:", "b": "Food Web", "h": "Official Ms. Nicolau Kahoot Review Question #59.", "o": ["Food chains", "Ecological Levels", "Trophic Levels", "Food Web"], "a": 3}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/97ca2292-ac7d-48cb-b5a0-76df4793cb13_opt", "f": "[Kahoot #60] This type of consumer could never be the second organism on a food chain or food web.", "b": "carnivore", "h": "Official Ms. Nicolau Kahoot Review Question #60.", "o": ["Herbivore", "decomposer", "omnivore", "carnivore"], "a": 3}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/a6214f70-08df-466d-95dd-e66e146681f3_opt", "f": "[Kahoot #61] A consumer that eats plants is called a(n) _____.", "b": "Herbivore", "h": "Official Ms. Nicolau Kahoot Review Question #61.", "o": ["Omnivore", "Herbivore", "Decomposer", "Carnivore"], "a": 1}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/59f582a9-b135-4f38-97ff-60e0c214917c_opt", "f": "[Kahoot #62] An population changing over a long period of time.", "b": "Evolution", "h": "Official Ms. Nicolau Kahoot Review Question #62.", "o": ["Growth", "Development", "Metamorphasis", "Evolution"], "a": 3}, {"cat": "u2", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/8ce49c08-7a1a-4767-9351-794b1af9440b_opt", "f": "[Kahoot #63] Ecology is the study of:", "b": "interactions between organisms and their surroundings.", "h": "Official Ms. Nicolau Kahoot Review Question #63.", "o": ["all living things.", "interactions between organisms and their surroundings.", "bodily structure of living things.", "animals and their habitats."], "a": 1}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/d8975cc8-b6d3-477f-8f8c-9cee40a3d183", "f": "[Kahoot #64] A water molecule is the result of what type of bond?", "b": "Covalent bond", "h": "Official Ms. Nicolau Kahoot Review Question #64.", "o": ["Covalent bond", "Hydrogen bond", "Ionic bond", "Polar bond"], "a": 0}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/e71b78cb-9df5-40d6-a695-4d8e4021c6b2", "f": "[Kahoot #65] Water molecules bond to one another through...", "b": "hydrogen bonds", "h": "Official Ms. Nicolau Kahoot Review Question #65.", "o": ["covalent bonds", "metallic bonds", "ionic bonds", "hydrogen bonds"], "a": 3}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/a5d4f2d5-6f5a-431f-8a0d-c39c729b96f2_opt", "f": "[Kahoot #66] The _____________ atom(s) in a water molecule are slightly negative.", "b": "Oxygen", "h": "Official Ms. Nicolau Kahoot Review Question #66.", "o": ["Polar", "Oxygen", "Hydrogen", "Covalent"], "a": 1}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/1a3facda-bc10-4d18-985f-254cd6747eac_opt", "f": "[Kahoot #67] Molecules that have an unequal distribution of charge are called...", "b": "Polar", "h": "Official Ms. Nicolau Kahoot Review Question #67.", "o": ["Unbalanced", "Hydrogen", "Bonded", "Polar"], "a": 3}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/48a763ea-8768-4c10-8720-a61c1c7d58a8_opt", "f": "[Kahoot #68] Water molecules bonding to other molecules or things, such as a leaf is...", "b": "Adhesion", "h": "Official Ms. Nicolau Kahoot Review Question #68.", "o": ["Adhesion", "Specific Heat", "Cohesion", "Expansion"], "a": 0}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/84aaf0ba-ab2b-4db8-a674-a056f951ff49_opt", "f": "[Kahoot #69] Water is considered to have ________ because breaking hydrogen bonds takes lots of energy.", "b": "High Specific Heat", "h": "Official Ms. Nicolau Kahoot Review Question #69.", "o": ["Ionic Bonding", "High Density", "High Specific Heat", "High Energy"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "http://s3-eu-west-1.amazonaws.com/lecturequizuploads/815e2900-8c1c-447e-9f3c-c735532be16a_opt", "f": "[Kahoot #70] The surface tension of water, allowing insects to walk on it, is caused by....", "b": "Cohesion", "h": "Official Ms. Nicolau Kahoot Review Question #70.", "o": ["Adhesion", "High Specific Heat", "High Density", "Cohesion"], "a": 3}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "", "f": "[Kahoot #71] All of the following are properties of water      except", "b": "water is has a pH of 5", "h": "Official Ms. Nicolau Kahoot Review Question #71.", "o": ["Water is cohesive", "Water is less dense as a solid", "water is has a pH of 5", "Water can dissolve most substances"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/f8d9fb4b-e0ed-4a98-ba54-8de4d2a12b1d", "f": "[Kahoot #72] Define buffer", "b": "a solution that is resistant to large changes in pH", "h": "Official Ms. Nicolau Kahoot Review Question #72.", "o": ["a solution that is resistant to large changes in pH", "a substance in which a solution dissolves", "the process of dissolving by breaking into smaller pieces", "a solution that is NOT resistant to large changes in pH"], "a": 0}, {"cat": "u1", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/2c42129e-ba0a-4c3d-ae35-7f3173f98272", "f": "[Kahoot #73] What is specific heat?", "b": "The heat energy required to raise 1 g of a substance 1 degree Celsius", "h": "Official Ms. Nicolau Kahoot Review Question #73.", "o": ["Heat that is specific", "The heat energy required to raise 1 g of a substance 1 degree Celsius", "The temperature at which a substance will evaporate", "The heat energy required to raise 1 g of a substance 1 degree Fahrenheit"], "a": 1}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/caa6f633-a875-498c-9707-8548e59ad7f9_opt", "f": "[Kahoot #74] Lipids are nonpolar. What does this mean?", "b": "They don't dissolve in water", "h": "Official Ms. Nicolau Kahoot Review Question #74.", "o": ["They dissolve in water", "They make good salad dressing", "They don't dissolve in water", "They don't have a cell membrane"], "a": 2}, {"cat": "u3", "src": "kahoot", "v": "⚡", "img": "https://media.kahoot.it/7e31b07e-97c5-4f2e-83b5-2f802878cabc", "f": "[Kahoot #75] The reactants of this chemical reaction are _________ and _________.", "b": "carbon dioxide and water", "h": "Official Ms. Nicolau Kahoot Review Question #75.", "o": ["carbon dioxide and water", "sugar and oxygen", "light and oxygen", "carbon dioxide and oxygen"], "a": 0}];
+
+let deck = [...allCards];
+let idx = 0, flipped = false, mcMode = false, mcLocked = false;
+let gotSet = new Set(), missedSet = new Set();
+let currentShuffledOpts = [];
+
 function showTab(id, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
@@ -321,125 +327,137 @@ function showTab(id, btn) {
   btn.classList.add('active');
 }
 
-// 30 High-Yield Bio Flashcards (Stations 1–10 + Units 1–4)
-const allCards = [
-  {cat:'u1', v:'🌻', f:'A sunflower turns toward the sun — which Characteristic of Life?', b:'Response to Environment', h:'Station 1: Regulation = salt/water balance; Adaptation = moth looks like leaf over generations'},
-  {cat:'u1', v:'🦠', f:'3 Domains of Life?', b:'Bacteria, Archaea, Eukarya', h:'Bacteria = widespread prokaryotes; Archaea = extreme environments; Eukarya = nucleus'},
-  {cat:'u1', v:'🍄', f:'4 Kingdoms inside Domain Eukarya?', b:'Plantae, Animalia, Fungi, Protista', h:'Fungi = decomposers (molds/yeasts); Protista = mostly single-celled (amoeba/algae)'},
-  {cat:'u1', v:'📊', f:'Independent Variable (IV) vs. Dependent Variable (DV) on a graph?', b:'IV = X-axis (what YOU change) · DV = Y-axis (what you MEASURE)', h:'DRY MIX: Dependent = Responding = Y-axis; Manipulated = Independent = X-axis'},
-  {cat:'u1', v:'⚖️', f:'What is a Control Group vs. Constants?', b:'Control = baseline for comparison · Constants = variables kept the SAME', h:'Without a control group, you can\'t tell if the IV actually caused the change'},
-  {cat:'u1', v:'📏', f:'Metric conversions: 1 m = ? cm · 1 kg = ? g · 1 L = ? mL', b:'100 cm · 1,000 g · 1,000 mL', h:'Kilo (1000) · Hecto · Deka · Base · Deci (0.1) · Centi (0.01) · Milli (0.001)'},
-
-  {cat:'u2', v:'🦦', f:'What is a Keystone Species? (Example)', b:'Species with huge impact on ecosystem balance (e.g., sea otter eating urchins to save kelp)', h:'Remove the keystone → ecosystem collapses'},
-  {cat:'u2', v:'🐆', f:'Trophic Cascade: Predator eats Herbivore, Herbivore eats Plants. Indirect effect of Predator on Plants?', b:'POSITIVE (+)', h:'Station 2: (−) × (−) = (+) — fewer herbivores means MORE plants thrive!'},
-  {cat:'u2', v:'🔺', f:'Producers have 1,000,000 kcal. How much reaches Secondary Consumers?', b:'10,000 kcal', h:'10% rule: Producers 1,000,000 → Primary 100,000 → Secondary 10,000 (90% lost as heat each step)'},
-  {cat:'u2', v:'🌋', f:'Primary vs. Secondary Ecological Succession?', b:'Primary = bare rock (no soil, e.g. lava) · Secondary = soil already exists (e.g. wildfire)', h:'Secondary succession is much faster because soil is already there'},
-  {cat:'u2', v:'🏠', f:'Habitat vs. Ecological Niche?', b:'Habitat = WHERE it lives (address) · Niche = its ROLE/job in the ecosystem', h:'Two species can share a habitat, but not the exact same niche (competition)'},
-  {cat:'u2', v:'♻️', f:'Role of Decomposers in biogeochemical cycles?', b:'Break down dead organic matter and return nutrients (C, N, P) to soil/air', h:'Bacteria & fungi are key decomposers'},
-
-  {cat:'u3', v:'🟠', f:'Benedict\'s Test (+ heat) detects what, and turns what color?', b:'Glucose (simple sugar) → Orange / Red', h:'Starts blue; stays blue if negative'},
-  {cat:'u3', v:'🫐', f:'Iodine (Lugol\'s) Test detects what, and turns what color?', b:'Starch (polysaccharide) → Blue-Black', h:'Starts amber/brown; turns dark blue-black with starch'},
-  {cat:'u3', v:'🟣', f:'Biuret Test detects what, and turns what color?', b:'Protein → Violet / Purple', h:'Starts blue; turns purple/violet if protein is present'},
-  {cat:'u3', v:'🍟', f:'Brown Paper Bag Test detects what?', b:'Lipids (fats) → leaves a translucent grease spot', h:'Water dries completely; lipids leave a see-through spot'},
-  {cat:'u3', v:'💧', f:'Why does water have cohesion, adhesion, high specific heat, & floating ice?', b:'Polarity + Hydrogen Bonds between water molecules', h:'Cohesion = water sticks to water; Adhesion = water sticks to other things'},
-  {cat:'u3', v:'🔗', f:'Dehydration Synthesis vs. Hydrolysis?', b:'Dehydration = BUILDS polymer (makes H₂O) · Hydrolysis = BREAKS polymer (uses H₂O)', h:'Station 4: "Hydro-lysis" literally means water-splitting!'},
-  {cat:'u3', v:'🍞', f:'Glycogen vs. Starch vs. Cellulose (Station 5)?', b:'Glycogen = animal storage · Starch = plant storage · Cellulose = plant structure (cell walls)', h:'All 3 are polysaccharides made of glucose chains'},
-  {cat:'u3', v:'🧬', f:'Monomers of Carbs, Proteins, Lipids, Nucleic Acids?', b:'Monosaccharides · Amino acids · Glycerol + fatty acids · Nucleotides', h:'Remember: Proteins have 4 levels of structure (1°→4°); heat/pH denatures them'},
-  {cat:'u3', v:'🧪', f:'pH scale: Acids, Neutral, Bases, and what do Buffers do?', b:'Acid < 7 · Neutral = 7 · Base > 7 · Buffers resist pH changes', h:'Each pH step is a 10× change in H⁺ concentration'},
-
-  {cat:'u4', v:'🔬', f:'Light Microscope vs. SEM vs. TEM?', b:'Light = living cells · SEM = 3D surface · TEM = thin internal slice', h:'Magnification = size boost; Resolution = clarity/sharpness'},
-  {cat:'u4', v:'🧱', f:'Which 3 structures are in ALL cells (Prok, Plant, Animal)?', b:'Plasma membrane, Ribosomes, Cytoskeleton (+ DNA)', h:'Station 6: Plant ONLY = Chloroplast + Central Vacuole; Animal ONLY = Centriole'},
-  {cat:'u4', v:'📦', f:'Pathway of a protein made for export out of the cell?', b:'Ribosome (on Rough ER) → Transport Vesicle → Golgi → Vesicle → Plasma Membrane (Exocytosis)', h:'Station 7: Golgi modifies & ships; Smooth ER detoxifies drugs/makes lipids'},
-  {cat:'u4', v:'⚡', f:'Endosymbiont Theory explains the origin of which 2 organelles?', b:'Mitochondria and Chloroplasts', h:'Evidence: own circular DNA, own ribosomes, double membrane'},
-  {cat:'u4', v:'🔋', f:'Passive Transport vs. Active Transport (Station 8)?', b:'Passive = High → Low (NO ATP) · Active = Low → High (NEEDS ATP)', h:'Passive: diffusion (O₂/CO₂), osmosis (H₂O), facilitated diffusion (protein channel)'},
-  {cat:'u4', v:'🍽️', f:'Phagocytosis vs. Pinocytosis vs. Exocytosis?', b:'Phago = cell eating (solid/bacteria) · Pino = cell drinking (fluid) · Exo = dumping OUT', h:'Phago & Pino are types of Endocytosis (bringing IN)'},
-  {cat:'u4', v:'🎈', f:'Cell placed in PURE WATER (Hypotonic) — which way does water move?', b:'Water ENTERS cell → Animal LYSES (bursts), Plant becomes TURGID', h:'Station 9: Hypo = swells like a Hippo!'},
-  {cat:'u4', v:'🧂', f:'Cell placed in SALT WATER (Hypertonic) — which way does water move?', b:'Water LEAVES cell → Animal shrivels, Plant undergoes PLASMOLYSIS', h:'Station 9: Salt sucks water OUT of the cell'},
-  {cat:'u4', v:'📐', f:'Why are cells tiny? (Surface-Area-to-Volume ratio)', b:'Small cells have a HIGH SA:V ratio → faster nutrient/waste transport across membrane', h:'As a cell gets bigger, volume grows faster than surface area!'}
-];
-
-let deck = [...allCards], idx = 0, flipped = false, got = 0, miss = 0;
 function filterCards(cat, btn) {
   document.querySelectorAll('.fc-filters button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  deck = cat === 'all' ? [...allCards] : allCards.filter(c => c.cat === cat);
-  idx = 0; flipped = false; got = 0; miss = 0; renderCard();
+  if (cat === 'all') deck = [...allCards];
+  else if (cat === 'core') deck = allCards.filter(c => c.src === 'core');
+  else if (cat === 'kahoot') deck = allCards.filter(c => c.src === 'kahoot');
+  else if (cat === 'missed') deck = allCards.filter(c => missedSet.has(c.f));
+  else deck = allCards.filter(c => c.cat === cat);
+  if (deck.length === 0) {
+    alert('No missed cards yet — great job! Showing All cards.');
+    deck = [...allCards];
+  }
+  idx = 0; flipped = false; mcLocked = false;
+  renderCard();
 }
+
+function shuffleDeck() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  idx = 0; flipped = false; mcLocked = false;
+  renderCard();
+}
+
+function toggleMC() {
+  mcMode = !mcMode;
+  const b = document.getElementById('mc-toggle');
+  b.classList.toggle('on', mcMode);
+  b.textContent = mcMode ? '🧠 Hard MC: ON' : '🧠 Hard MC: OFF';
+  document.getElementById('flip-controls').style.display = mcMode ? 'none' : 'flex';
+  document.getElementById('mc-controls').style.display = mcMode ? 'flex' : 'none';
+  flipped = false; mcLocked = false;
+  renderCard();
+}
+
 function renderCard() {
   const c = deck[idx];
-  document.getElementById('fc-cat').textContent = c.cat.toUpperCase();
-  document.getElementById('fc-visual').textContent = c.v;
+  const cardEl = document.getElementById('fc-card');
+  cardEl.classList.toggle('mc-active', mcMode);
+  cardEl.classList.toggle('flipped', !mcMode && flipped);
+
+  document.getElementById('fc-cat').textContent = `${c.cat.toUpperCase()} · ${c.src === 'kahoot' ? 'OFFICIAL KAHOOT' : 'HONORS CORE'}`;
+  const imgEl = document.getElementById('fc-img');
+  if (c.img) {
+    imgEl.src = c.img;
+    imgEl.style.display = 'block';
+    document.getElementById('fc-visual').style.display = 'none';
+  } else {
+    imgEl.style.display = 'none';
+    document.getElementById('fc-visual').style.display = 'block';
+    document.getElementById('fc-visual').textContent = c.v;
+  }
+
   document.getElementById('fc-front').textContent = c.f;
-  document.getElementById('fc-back').textContent = c.b;
-  document.getElementById('fc-back').style.display = flipped ? 'block' : 'none';
-  document.getElementById('fc-hint').textContent = flipped ? c.h : 'Tap card (or press Space) to flip';
-  document.getElementById('fc-card').classList.toggle('flipped', flipped);
   document.getElementById('fc-counter').textContent = `Card ${idx + 1} of ${deck.length}`;
-  document.getElementById('fc-score').textContent = `Got it: ${got} · Drill again: ${miss}`;
-  document.getElementById('fc-bar').style.width = `${Math.min(100, (got / deck.length) * 100)}%`;
+  document.getElementById('fc-score').textContent = `Got it: ${gotSet.size} · Missed: ${missedSet.size}`;
+  document.getElementById('missed-btn').textContent = `🔁 Missed (${missedSet.size})`;
+  document.getElementById('fc-bar').style.width = `${Math.min(100, (gotSet.size / allCards.length) * 100)}%`;
+
+  const backEl = document.getElementById('fc-back');
+  const optsEl = document.getElementById('mc-opts');
+  const hintEl = document.getElementById('fc-hint');
+
+  if (!mcMode) {
+    optsEl.style.display = 'none';
+    backEl.textContent = c.b;
+    backEl.style.display = flipped ? 'block' : 'none';
+    hintEl.textContent = flipped ? c.h : 'Tap card (or press Space) to flip';
+  } else {
+    backEl.style.display = 'none';
+    optsEl.style.display = 'flex';
+    mcLocked = false;
+    hintEl.textContent = 'Pick the best honors-level answer:';
+    currentShuffledOpts = c.o.map((txt, i) => ({ txt, isCorrect: i === c.a }));
+    for (let i = currentShuffledOpts.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [currentShuffledOpts[i], currentShuffledOpts[j]] = [currentShuffledOpts[j], currentShuffledOpts[i]];
+    }
+    optsEl.innerHTML = currentShuffledOpts.map((o, i) =>
+      `<button class="opt" onclick="pickMC(${i}, this)">${String.fromCharCode(65+i)}. ${o.txt}</button>`
+    ).join('');
+  }
 }
-function flipCard() { flipped = !flipped; renderCard(); }
+
+function onCardClick() {
+  if (mcMode) return;
+  flipped = !flipped;
+  renderCard();
+}
+
+function pickMC(i, btn) {
+  if (mcLocked) return;
+  mcLocked = true;
+  const c = deck[idx];
+  const btns = document.querySelectorAll('#mc-opts .opt');
+  currentShuffledOpts.forEach((o, k) => {
+    btns[k].disabled = true;
+    if (o.isCorrect) btns[k].classList.add('correct');
+  });
+  const ok = currentShuffledOpts[i].isCorrect;
+  if (ok) {
+    gotSet.add(c.f);
+    missedSet.delete(c.f);
+  } else {
+    btn.classList.add('wrong');
+    missedSet.add(c.f);
+  }
+  document.getElementById('fc-hint').textContent = (ok ? '✅ Correct! ' : '❌ Missed — added to Missed pile. ') + c.h;
+  document.getElementById('fc-score').textContent = `Got it: ${gotSet.size} · Missed: ${missedSet.size}`;
+  document.getElementById('missed-btn').textContent = `🔁 Missed (${missedSet.size})`;
+  document.getElementById('fc-bar').style.width = `${Math.min(100, (gotSet.size / allCards.length) * 100)}%`;
+}
+
 function markCard(ok) {
-  if (ok) got++; else { miss++; deck.push(deck[idx]); }
-  idx = (idx + 1) % deck.length; flipped = false; renderCard();
+  const c = deck[idx];
+  if (ok) { gotSet.add(c.f); missedSet.delete(c.f); }
+  else { missedSet.add(c.f); deck.push(c); }
+  nextCard();
 }
+function nextCard() { idx = (idx + 1) % deck.length; flipped = false; renderCard(); }
+function prevCard() { idx = (idx - 1 + deck.length) % deck.length; flipped = false; renderCard(); }
+
 document.addEventListener('keydown', e => {
-  if (document.getElementById('cards').classList.contains('active') && e.code === 'Space') { e.preventDefault(); flipCard(); }
+  if (!document.getElementById('cards').classList.contains('active')) return;
+  if (!mcMode && e.code === 'Space') { e.preventDefault(); onCardClick(); }
+  if (e.key === 'ArrowRight') nextCard();
+  if (e.key === 'ArrowLeft') prevCard();
 });
+
 renderCard();
-
-// 15 Rapid-Fire Bio Quiz Questions
-const quizData = [
-  {q:"A food sample turns BLUE-BLACK when Iodine is added. What macromolecule is present?", o:["Glucose","Starch","Protein","Lipid"], a:1, e:"Iodine turns blue-black for starch; Benedict's = glucose (orange), Biuret = protein (purple)."},
-  {q:"A single-celled organism is placed in a drop of pure water (hypotonic). What happens?", o:["Water leaves; cell shrinks","Water enters; cell swells/may lyse","No net movement","Solutes pump out by osmosis"], a:1, e:"Water enters a cell in a hypotonic solution (higher solute inside than outside)."},
-  {q:"Which process BREAKS a polysaccharide into monosaccharides by ADDING water?", o:["Dehydration synthesis","Hydrolysis","Facilitated diffusion","Phagocytosis"], a:1, e:"Hydrolysis uses water to split polymers into monomers; dehydration synthesis builds polymers and releases water."},
-  {q:"Producers store 1,000,000 kcal of energy. Roughly how much reaches Tertiary Consumers?", o:["100,000 kcal","10,000 kcal","1,000 kcal","100 kcal"], a:2, e:"10% rule: 1,000,000 (Prod) → 100,000 (1°) → 10,000 (2°) → 1,000 (3°)."},
-  {q:"Which organelle breaks down drugs and toxins in liver cells?", o:["Rough ER","Smooth ER","Golgi apparatus","Nucleolus"], a:1, e:"Station 7: Smooth ER synthesizes lipids and breaks down drugs/toxins in the liver."},
-  {q:"Which structures are found in ALL THREE: prokaryotic, plant, and animal cells?", o:["Nucleus & mitochondria","Cell wall & chloroplasts","Plasma membrane & ribosomes","Centrioles & lysosomes"], a:2, e:"Station 6: All cells have plasma membrane, ribosomes, cytoskeleton, and DNA."},
-  {q:"How do oxygen (O₂) and carbon dioxide (CO₂) enter and leave cells?", o:["Active transport","Simple diffusion (passive)","Phagocytosis","Exocytosis"], a:1, e:"Station 8: Small nonpolar gases O₂ and CO₂ move directly across the bilayer by simple diffusion (no ATP)."},
-  {q:"Which test turns VIOLET/PURPLE in the presence of protein?", o:["Benedict's","Iodine","Biuret","Brown paper"], a:2, e:"Biuret reagent turns violet/purple for proteins."},
-  {q:"In a trophic cascade (Jaguar → Iguana → Plants), what is the jaguar's indirect effect on plants?", o:["Negative (−)","Positive (+)","Neutral (0)","Eliminates producers"], a:1, e:"Station 2: Jaguars reduce iguanas (−), which reduces plant eating (−), creating a (+) boost for plants."},
-  {q:"Prokaryotes that live in extreme environments belong to which Domain?", o:["Bacteria","Archaea","Eukarya","Protista"], a:1, e:"Station 10: Archaea = extreme prokaryotes; Bacteria = widespread prokaryotes."},
-  {q:"Which carbohydrate is used for energy STORAGE in ANIMALS?", o:["Starch","Cellulose","Glycogen","Sucrose"], a:2, e:"Station 5: Glycogen = animal storage; Starch = plant storage; Cellulose = plant structure."},
-  {q:"Moving solutes AGAINST their concentration gradient (low → high) using ATP is:", o:["Osmosis","Facilitated diffusion","Active transport","Simple diffusion"], a:2, e:"Station 8: Active transport moves solutes against the gradient (hypotonic → hypertonic) and requires ATP."},
-  {q:"Which organelle modifies proteins from the ER and 'ships' them in vesicles?", o:["Lysosome","Golgi apparatus","Peroxisome","Contractile vacuole"], a:1, e:"Station 7: Golgi looks like flattened sacs and modifies/ships ER products."},
-  {q:"A plant cell placed in salt water (hypertonic) loses water and the membrane pulls away from the cell wall. This is called:", o:["Turgor","Lysis","Plasmolysis","Endocytosis"], a:2, e:"Hypertonic solution pulls water out of plant cells → plasmolysis."},
-  {q:"Why does ice float on liquid water?", o:["Ionic bonds push water apart","Hydrogen bonds form a less-dense crystal lattice","Covalent bonds break at 0°C","Water loses polarity when frozen"], a:1, e:"Hydrogen bonds lock frozen water into an open crystal lattice that is less dense than liquid water."}
-];
-
-let qi = 0, qs = 0, qa = 0, locked = false;
-function renderQ() {
-  locked = false;
-  const item = quizData[qi];
-  document.getElementById('q-num').textContent = `Question ${qi + 1} of ${quizData.length}`;
-  document.getElementById('q-score').textContent = `Score: ${qs} / ${qa}`;
-  document.getElementById('q-text').textContent = item.q;
-  document.getElementById('q-exp').style.display = 'none';
-  document.getElementById('q-next').style.display = 'none';
-  document.getElementById('q-opts').innerHTML = item.o.map((txt, i) =>
-    `<button class="opt" onclick="pick(${i}, this)">${String.fromCharCode(65+i)}. ${txt}</button>`
-  ).join('');
-}
-function pick(i, btn) {
-  if (locked) return;
-  locked = true; qa++;
-  const item = quizData[qi];
-  const btns = document.querySelectorAll('#q-opts .opt');
-  btns[item.a].classList.add('correct');
-  if (i === item.a) qs++; else btn.classList.add('wrong');
-  document.getElementById('q-score').textContent = `Score: ${qs} / ${qa}`;
-  const exp = document.getElementById('q-exp');
-  exp.textContent = (i === item.a ? '✅ Correct! ' : '❌ Not quite. ') + item.e;
-  exp.style.display = 'block';
-  document.getElementById('q-next').style.display = 'inline-block';
-  document.getElementById('q-next').textContent = qi + 1 < quizData.length ? 'Next Question →' : `Finish (${qs}/${qa})`;
-}
-function nextQ() {
-  if (qi + 1 < quizData.length) { qi++; renderQ(); }
-  else { alert(`Quiz Complete! Score: ${qs} / ${qa} (${Math.round(qs/qa*100)}%)`); }
-}
-function resetQuiz() { qi = 0; qs = 0; qa = 0; renderQ(); }
-renderQ();
 </script>
 </body>
 </html>
