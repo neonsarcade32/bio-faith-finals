@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Honors Biology + Faith Finals — Visual Hub (Tue 12/15)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hi: #273549;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #22c55e;
+    --blue: #38bdf8;
+    --purple: #c084fc;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --teal: #2dd4bf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 18px;
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+  }
+  h1 { font-size: 1.45rem; font-weight: 800; }
+  .sub { font-size: .85rem; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-size: .82rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); }
+  .pill.bio { background: rgba(34,197,94,.16); border-color: var(--green); color: #bbf7d0; }
+  .pill.faith { background: rgba(192,132,252,.16); border-color: var(--purple); color: #e9d5ff; }
+
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; position: sticky; top: 0; background: rgba(15,23,42,.95); padding: 10px 0; z-index: 10; }
+  nav.tabs button {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 10px; font-size: .9rem; font-weight: 700; cursor: pointer;
+  }
+  nav.tabs button.active { background: var(--green); color: #052e16; border-color: var(--green); }
+  nav.tabs button.faith-tab.active { background: var(--purple); color: #2e1065; border-color: var(--purple); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h2 { font-size: 1.05rem; color: var(--blue); display: flex; align-items: center; gap: 8px; }
+  .visual-box {
+    background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--amber); background: #0b1220; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+  .t-orange { background: rgba(251,146,60,.22); color: #fdba74; }
+  .t-dark { background: rgba(99,102,241,.28); color: #c7d2fe; }
+  .t-purple { background: rgba(192,132,252,.25); color: #e9d5ff; }
+  .t-yellow { background: rgba(251,191,36,.22); color: #fde68a; }
+  .t-green { background: rgba(34,197,94,.2); color: #bbf7d0; }
+  .t-red { background: rgba(248,113,113,.2); color: #fecaca; }
+  .t-blue { background: rgba(56,189,248,.2); color: #bae6fd; }
+
+  /* Flashcards */
+  .fc-wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .fc-filters { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .fc-filters button {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; cursor: pointer;
+  }
+  .fc-filters button.active { background: var(--blue); color: #082f49; border-color: var(--blue); }
+  .progress-track { height: 10px; background: var(--card); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width .2s; }
+  .fc-card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+    min-height: 290px; padding: 24px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 14px;
+    cursor: pointer; user-select: none;
+  }
+  .fc-card.flipped { border-color: var(--green); background: #142634; }
+  .fc-cat { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); font-weight: 800; }
+  .fc-visual { font-size: 3.1rem; line-height: 1; }
+  .fc-front { font-size: 1.4rem; font-weight: 800; }
+  .fc-back { font-size: 1.18rem; font-weight: 700; color: var(--green); }
+  .fc-hint { font-size: .88rem; color: var(--muted); max-width: 500px; }
+  .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    background: var(--card-hi); color: var(--text); border: 1px solid var(--border);
+    padding: 10px 18px; border-radius: 10px; font-size: .92rem; font-weight: 700; cursor: pointer;
+  }
+  .btn.green { background: rgba(34,197,94,.2); border-color: var(--green); color: #bbf7d0; }
+  .btn.red { background: rgba(248,113,113,.2); border-color: var(--red); color: #fecaca; }
+
+  /* Quick Quiz */
+  .quiz-box { max-width: 680px; margin: 0 auto; }
+  .opt {
+    width: 100%; text-align: left; background: #0b1220; color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    font-size: .95rem; font-weight: 600; cursor: pointer; margin-top: 8px;
+  }
+  .opt:hover { border-color: var(--blue); }
+  .opt.correct { background: rgba(34,197,94,.22); border-color: var(--green); color: #bbf7d0; }
+  .opt.wrong { background: rgba(248,113,113,.22); border-color: var(--red); color: #fecaca; }
+
+  .essay-item { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Tue Dec 15 Finals — Visual Study Hub</h1>
+    <div class="sub">Charlie Sturm · Priority #1: Honors Biology (need 90%+) · Backup: Catholic Faith (need 86%+)</div>
+  </div>
+  <div class="pills">
+    <span class="pill bio">🧬 Bio: 9:30 AM · Rm 118 (Need 90%+)</span>
+    <span class="pill faith">✝️ Faith: 8:00 AM · Rm 215 (Need 86%+)</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab('cards', this)">1. Bio Picture Flashcards (30)</button>
+  <button onclick="showTab('visuals', this)">2. Bio Visual Cheat Sheets</button>
+  <button onclick="showTab('quiz', this)">3. Bio Rapid-Fire Quiz (15 Qs)</button>
+  <button class="faith-tab" onclick="showTab('faith', this)">4. Faith 5-Min Crash Sheet</button>
+</nav>
+
+<!-- ==================== TAB 1: BIO FLASHCARDS ==================== -->
+<section id="cards" class="panel active">
+  <div class="fc-wrap">
+    <div class="fc-filters">
+      <button class="active" onclick="filterCards('all', this)">All (30)</button>
+      <button onclick="filterCards('u1', this)">🔬 U1: Life & Domains</button>
+      <button onclick="filterCards('u2', this)">🌿 U2: Ecology</button>
+      <button onclick="filterCards('u3', this)">🧪 U3: Chem & Food Tests</button>
+      <button onclick="filterCards('u4', this)">🧫 U4: Cells & Transport</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)">
+      <span id="fc-counter">Card 1 of 30</span>
+      <span id="fc-score">Got it: 0 · Drill again: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="fc-bar"></div></div>
+
+    <div class="fc-card" id="fc-card" onclick="flipCard()">
+      <div class="fc-cat" id="fc-cat"></div>
+      <div class="fc-visual" id="fc-visual"></div>
+      <div class="fc-front" id="fc-front"></div>
+      <div class="fc-back" id="fc-back" style="display:none"></div>
+      <div class="fc-hint" id="fc-hint">Tap card to flip</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn red" onclick="markCard(false)">🔁 Drill Again</button>
+      <button class="btn green" onclick="markCard(true)">✅ Got It</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: BIO VISUAL CHEAT SHEETS ==================== -->
+<section id="visuals" class="panel">
+  <div class="grid">
+
+    <!-- 4 Food Tests -->
+    <div class="card">
+      <h2>🧪 Unit 3: 4 Chemical Food Tests (HIGH YIELD!)</h2>
+      <table>
+        <tr><th>Test</th><th>Detects</th><th>Positive Color</th></tr>
+        <tr><td><strong>Benedict's</strong> (+ heat)</td><td>Glucose (simple sugar)</td><td><span class="tag t-orange">Orange / Red</span></td></tr>
+        <tr><td><strong>Iodine (Lugol's)</strong></td><td>Starch (polysaccharide)</td><td><span class="tag t-dark">Blue-Black</span></td></tr>
+        <tr><td><strong>Biuret</strong></td><td>Protein</td><td><span class="tag t-purple">Violet / Purple</span></td></tr>
+        <tr><td><strong>Brown Paper</strong></td><td>Lipid (fat)</td><td><span class="tag t-yellow">Translucent Grease Spot</span></td></tr>
+      </table>
+    </div>
+
+    <!-- Tonicity Visual SVG -->
+    <div class="card">
+      <h2>💧 Unit 4: Osmosis & Tonicity (Station 9!)</h2>
+      <div class="visual-box" style="flex-direction:row;justify-content:space-around;text-align:center;flex-wrap:wrap">
+        <div>
+          <svg width="86" height="86" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="38" fill="#164e63" stroke="#38bdf8" stroke-width="4"/>
+            <text x="50" y="47" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">H₂O IN</text>
+            <text x="50" y="63" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">SWELLS</text>
+          </svg>
+          <div style="font-weight:800;color:var(--blue)">HYPOTONIC</div>
+          <div style="font-size:.76rem;color:var(--muted)">Pure H₂O outside<br>Animal: <strong>Lyses</strong><br>Plant: <strong>Turgid</strong> (ideal)</div>
+        </div>
+        <div>
+          <svg width="86" height="86" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="30" fill="#1e293b" stroke="#22c55e" stroke-width="4"/>
+            <text x="50" y="54" text-anchor="middle" fill="#bbf7d0" font-size="11" font-weight="bold">EQUAL</text>
+          </svg>
+          <div style="font-weight:800;color:var(--green)">ISOTONIC</div>
+          <div style="font-size:.76rem;color:var(--muted)">Same solute<br>No net change<br>Animal: <strong>Normal</strong></div>
+        </div>
+        <div>
+          <svg width="86" height="86" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="22" fill="#450a0a" stroke="#f87171" stroke-width="4"/>
+            <text x="50" y="48" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="bold">H₂O OUT</text>
+            <text x="50" y="61" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">SHRINKS</text>
+          </svg>
+          <div style="font-weight:800;color:var(--red)">HYPERTONIC</div>
+          <div style="font-size:.76rem;color:var(--muted)">Salty outside<br>Animal: <strong>Shrivels</strong><br>Plant: <strong>Plasmolysis</strong></div>
+        </div>
+      </div>
+      <div style="font-size:.82rem;color:var(--amber)"><strong>Memory Trick:</strong> Water ALWAYS chases the higher solute ("salt sucks")! HYPO = swells like a HIPPO!</div>
+    </div>
+
+    <!-- Dehydration vs Hydrolysis -->
+    <div class="card">
+      <h2>🔗 Unit 3: Dehydration Synthesis vs. Hydrolysis (Station 4)</h2>
+      <table>
+        <tr><th>Dehydration Synthesis</th><th>Hydrolysis</th></tr>
+        <tr><td><strong>BUILDS</strong> polymers from monomers</td><td><strong>BREAKS</strong> polymers into monomers</td></tr>
+        <tr><td><strong>PRODUCES</strong> H₂O (removes -H & -OH)</td><td><strong>USES</strong> H₂O (adds -H & -OH)</td></tr>
+        <tr><td>Amino acids → Protein<br>Glycerol + Fatty Acids → Fat</td><td>Polysaccharide → Monosaccharides<br>Nucleic acid → Nucleotides</td></tr>
+      </table>
+    </div>
+
+    <!-- 4 Macromolecules -->
+    <div class="card">
+      <h2>🧬 Unit 3: 4 Macromolecules (Station 5)</h2>
+      <table>
+        <tr><th>Polymer</th><th>Monomer</th><th>Main Job / Examples</th></tr>
+        <tr><td><strong>Carbs</strong> (CHO)</td><td>Monosaccharide (glucose)</td><td>Quick energy (starch/glycogen), structure (cellulose)</td></tr>
+        <tr><td><strong>Lipids</strong> (CHO)</td><td>Glycerol + Fatty acids</td><td>Long-term energy, membranes (phospholipids), steroids</td></tr>
+        <tr><td><strong>Proteins</strong> (CHON)</td><td>Amino acids</td><td>Enzymes, structure, transport (4 folding levels!)</td></tr>
+        <tr><td><strong>Nucleic Acids</strong> (CHONP)</td><td>Nucleotides</td><td>Genetic info (DNA & RNA)</td></tr>
+      </table>
+    </div>
+
+    <!-- 10% Energy Pyramid + Trophic Cascades -->
+    <div class="card">
+      <h2>🌿 Unit 2: 10% Rule & Trophic Cascades (Station 2)</h2>
+      <div class="visual-box" style="align-items:center">
+        <svg width="260" height="120" viewBox="0 0 260 120">
+          <polygon points="130,6 245,114 15,114" fill="#172554" stroke="#22c55e" stroke-width="2.5"/>
+          <line x1="92" y1="42" x2="168" y2="42" stroke="#334155" stroke-width="1.5"/>
+          <line x1="62" y1="68" x2="198" y2="68" stroke="#334155" stroke-width="1.5"/>
+          <line x1="36" y1="92" x2="224" y2="92" stroke="#334155" stroke-width="1.5"/>
+          <text x="130" y="34" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">Tertiary: 1,000 kcal</text>
+          <text x="130" y="60" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">Secondary: 10,000 kcal</text>
+          <text x="130" y="84" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">Primary: 100,000 kcal</text>
+          <text x="130" y="108" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="bold">Producers: 1,000,000 kcal</text>
+        </svg>
+        <div style="font-size:.82rem;color:var(--muted);text-align:center">90% lost as <strong>HEAT</strong> at every step · Only <strong>10%</strong> moves up!<br><strong>Trophic Cascade:</strong> Predator (−) → Herbivore (−) → Plants = <strong>(+) indirect boost</strong> to plants!</div>
+      </div>
+    </div>
+
+    <!-- Cell Types (Station 6) -->
+    <div class="card">
+      <h2>🧫 Unit 4: Prok vs. Animal vs. Plant (Station 6)</h2>
+      <table>
+        <tr><th>Category</th><th>Key Structures</th></tr>
+        <tr><td><span class="tag t-green">ALL 3</span></td><td>Plasma membrane, Ribosomes, Cytoskeleton, DNA</td></tr>
+        <tr><td><span class="tag t-blue">Plant ONLY</span></td><td><strong>Chloroplast, Central vacuole</strong> (+ Cell wall w/ Prok)</td></tr>
+        <tr><td><span class="tag t-orange">Animal ONLY</span></td><td><strong>Centriole</strong> (+ Flagellum w/ Prok)</td></tr>
+        <tr><td><span class="tag t-purple">Euk ONLY</span></td><td>Nucleus, ER, Golgi, Mitochondria, Lysosome, Peroxisome</td></tr>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== TAB 3: BIO RAPID-FIRE QUIZ ==================== -->
+<section id="quiz" class="panel">
+  <div class="quiz-box card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span id="q-num" style="color:var(--amber);font-weight:800">Question 1 of 15</span>
+      <span id="q-score" style="color:var(--green);font-weight:800">Score: 0 / 0</span>
+    </div>
+    <div id="q-text" style="font-size:1.15rem;font-weight:800;margin-top:6px"></div>
+    <div id="q-opts"></div>
+    <div id="q-exp" style="margin-top:10px;font-size:.9rem;color:var(--muted);display:none"></div>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn green" id="q-next" style="display:none" onclick="nextQ()">Next Question →</button>
+      <button class="btn" onclick="resetQuiz()">🔄 Restart Quiz</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 4: FAITH 5-MIN CRASH SHEET ==================== -->
+<section id="faith" class="panel">
+  <div class="grid">
+    <div class="card">
+      <h2>✝️ Units 1–5 Must-Know Facts (8:00 AM · Need 86%+)</h2>
+      <div class="essay-item"><strong>Unit 1 (Dignity):</strong> <em>Imago Dei</em> = made in God's image → dignity is built-in (can't be earned or lost). Salvation is God's free gift; Paschal Mystery = suffering, death, resurrection, ascension.</div>
+      <div class="essay-item"><strong>Unit 2 (Viatorians):</strong> <strong>Lyon, France</strong> — Fr. Louis Querbes (priest), St. Viator (catechist), St. Just (bishop). Viatorians today = priests, brothers, lay associates (men & women). Become Church member via <strong>Baptism</strong>.</div>
+      <div class="essay-item"><strong>Unit 3 (Faith & Reason):</strong> St. Augustine: <em>"Our hearts are restless until they rest in You."</em> Objective truth (true for all) vs. subjective (opinion). Faith & reason/science work together (Principle of Non-Contradiction). Trinity = Father (Creator), Son (Redeemer), Holy Spirit (Sanctifier).</div>
+      <div class="essay-item"><strong>Unit 4 (Catholic Imagination):</strong> 7 Sacraments = visible signs of invisible grace: <strong>Initiation</strong> (Baptism, Confirmation, Eucharist), <strong>Healing</strong> (Reconciliation, Anointing of the Sick), <strong>Service</strong> (Matrimony, Holy Orders). God uses physical matter (water, bread, wine, oil).</div>
+      <div class="essay-item"><strong>Unit 5 (Salvation History):</strong> Free will lets us choose love. Covenants: <strong>Adam, Noah, Abraham, Moses, David</strong> → fulfilled in Jesus. Pentecost = Holy Spirit empowers Apostles. Paschal Mystery made present in Liturgy/Eucharist.</div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ 5 Written Essay Outlines (3-Bullet Answers)</h2>
+      <div class="essay-item"><strong>1. Human Dignity:</strong> <em>Imago Dei</em> gives every person equal worth → Incarnation (God became human) & Paschal Mystery prove our value → treat self and others with respect regardless of status.</div>
+      <div class="essay-item"><strong>2. Community & Discipleship:</strong> Viatorian hospitality welcomes everyone (esp. those on the margins) → we share Jesus through everyday kindness, inclusion, and service, not just words.</div>
+      <div class="essay-item"><strong>3. Faith & Reason:</strong> Faith isn't blind — reason observes creation and truth while faith trusts God's revelation → together they answer both "how" (science) and "why" (meaning/purpose).</div>
+      <div class="essay-item"><strong>4. Holy Spirit & Multiple Intelligences in Mass:</strong> Holy Spirit works through our unique gifts → Mass engages all intelligences: music (musical), Scripture/homily (linguistic), standing/kneeling/Sign of Peace (kinesthetic/interpersonal), stained glass/candles (visual), reflection (intrapersonal).</div>
+      <div class="essay-item"><strong>5. Salvation History:</strong> God's story didn't stop in the Bible → we actively participate today by using free will to love, participating in the Sacraments/Eucharist, and continuing Jesus' mission of justice and mercy.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// 30 High-Yield Bio Flashcards (Stations 1–10 + Units 1–4)
+const allCards = [
+  {cat:'u1', v:'🌻', f:'A sunflower turns toward the sun — which Characteristic of Life?', b:'Response to Environment', h:'Station 1: Regulation = salt/water balance; Adaptation = moth looks like leaf over generations'},
+  {cat:'u1', v:'🦠', f:'3 Domains of Life?', b:'Bacteria, Archaea, Eukarya', h:'Bacteria = widespread prokaryotes; Archaea = extreme environments; Eukarya = nucleus'},
+  {cat:'u1', v:'🍄', f:'4 Kingdoms inside Domain Eukarya?', b:'Plantae, Animalia, Fungi, Protista', h:'Fungi = decomposers (molds/yeasts); Protista = mostly single-celled (amoeba/algae)'},
+  {cat:'u1', v:'📊', f:'Independent Variable (IV) vs. Dependent Variable (DV) on a graph?', b:'IV = X-axis (what YOU change) · DV = Y-axis (what you MEASURE)', h:'DRY MIX: Dependent = Responding = Y-axis; Manipulated = Independent = X-axis'},
+  {cat:'u1', v:'⚖️', f:'What is a Control Group vs. Constants?', b:'Control = baseline for comparison · Constants = variables kept the SAME', h:'Without a control group, you can\'t tell if the IV actually caused the change'},
+  {cat:'u1', v:'📏', f:'Metric conversions: 1 m = ? cm · 1 kg = ? g · 1 L = ? mL', b:'100 cm · 1,000 g · 1,000 mL', h:'Kilo (1000) · Hecto · Deka · Base · Deci (0.1) · Centi (0.01) · Milli (0.001)'},
+
+  {cat:'u2', v:'🦦', f:'What is a Keystone Species? (Example)', b:'Species with huge impact on ecosystem balance (e.g., sea otter eating urchins to save kelp)', h:'Remove the keystone → ecosystem collapses'},
+  {cat:'u2', v:'🐆', f:'Trophic Cascade: Predator eats Herbivore, Herbivore eats Plants. Indirect effect of Predator on Plants?', b:'POSITIVE (+)', h:'Station 2: (−) × (−) = (+) — fewer herbivores means MORE plants thrive!'},
+  {cat:'u2', v:'🔺', f:'Producers have 1,000,000 kcal. How much reaches Secondary Consumers?', b:'10,000 kcal', h:'10% rule: Producers 1,000,000 → Primary 100,000 → Secondary 10,000 (90% lost as heat each step)'},
+  {cat:'u2', v:'🌋', f:'Primary vs. Secondary Ecological Succession?', b:'Primary = bare rock (no soil, e.g. lava) · Secondary = soil already exists (e.g. wildfire)', h:'Secondary succession is much faster because soil is already there'},
+  {cat:'u2', v:'🏠', f:'Habitat vs. Ecological Niche?', b:'Habitat = WHERE it lives (address) · Niche = its ROLE/job in the ecosystem', h:'Two species can share a habitat, but not the exact same niche (competition)'},
+  {cat:'u2', v:'♻️', f:'Role of Decomposers in biogeochemical cycles?', b:'Break down dead organic matter and return nutrients (C, N, P) to soil/air', h:'Bacteria & fungi are key decomposers'},
+
+  {cat:'u3', v:'🟠', f:'Benedict\'s Test (+ heat) detects what, and turns what color?', b:'Glucose (simple sugar) → Orange / Red', h:'Starts blue; stays blue if negative'},
+  {cat:'u3', v:'🫐', f:'Iodine (Lugol\'s) Test detects what, and turns what color?', b:'Starch (polysaccharide) → Blue-Black', h:'Starts amber/brown; turns dark blue-black with starch'},
+  {cat:'u3', v:'🟣', f:'Biuret Test detects what, and turns what color?', b:'Protein → Violet / Purple', h:'Starts blue; turns purple/violet if protein is present'},
+  {cat:'u3', v:'🍟', f:'Brown Paper Bag Test detects what?', b:'Lipids (fats) → leaves a translucent grease spot', h:'Water dries completely; lipids leave a see-through spot'},
+  {cat:'u3', v:'💧', f:'Why does water have cohesion, adhesion, high specific heat, & floating ice?', b:'Polarity + Hydrogen Bonds between water molecules', h:'Cohesion = water sticks to water; Adhesion = water sticks to other things'},
+  {cat:'u3', v:'🔗', f:'Dehydration Synthesis vs. Hydrolysis?', b:'Dehydration = BUILDS polymer (makes H₂O) · Hydrolysis = BREAKS polymer (uses H₂O)', h:'Station 4: "Hydro-lysis" literally means water-splitting!'},
+  {cat:'u3', v:'🍞', f:'Glycogen vs. Starch vs. Cellulose (Station 5)?', b:'Glycogen = animal storage · Starch = plant storage · Cellulose = plant structure (cell walls)', h:'All 3 are polysaccharides made of glucose chains'},
+  {cat:'u3', v:'🧬', f:'Monomers of Carbs, Proteins, Lipids, Nucleic Acids?', b:'Monosaccharides · Amino acids · Glycerol + fatty acids · Nucleotides', h:'Remember: Proteins have 4 levels of structure (1°→4°); heat/pH denatures them'},
+  {cat:'u3', v:'🧪', f:'pH scale: Acids, Neutral, Bases, and what do Buffers do?', b:'Acid < 7 · Neutral = 7 · Base > 7 · Buffers resist pH changes', h:'Each pH step is a 10× change in H⁺ concentration'},
+
+  {cat:'u4', v:'🔬', f:'Light Microscope vs. SEM vs. TEM?', b:'Light = living cells · SEM = 3D surface · TEM = thin internal slice', h:'Magnification = size boost; Resolution = clarity/sharpness'},
+  {cat:'u4', v:'🧱', f:'Which 3 structures are in ALL cells (Prok, Plant, Animal)?', b:'Plasma membrane, Ribosomes, Cytoskeleton (+ DNA)', h:'Station 6: Plant ONLY = Chloroplast + Central Vacuole; Animal ONLY = Centriole'},
+  {cat:'u4', v:'📦', f:'Pathway of a protein made for export out of the cell?', b:'Ribosome (on Rough ER) → Transport Vesicle → Golgi → Vesicle → Plasma Membrane (Exocytosis)', h:'Station 7: Golgi modifies & ships; Smooth ER detoxifies drugs/makes lipids'},
+  {cat:'u4', v:'⚡', f:'Endosymbiont Theory explains the origin of which 2 organelles?', b:'Mitochondria and Chloroplasts', h:'Evidence: own circular DNA, own ribosomes, double membrane'},
+  {cat:'u4', v:'🔋', f:'Passive Transport vs. Active Transport (Station 8)?', b:'Passive = High → Low (NO ATP) · Active = Low → High (NEEDS ATP)', h:'Passive: diffusion (O₂/CO₂), osmosis (H₂O), facilitated diffusion (protein channel)'},
+  {cat:'u4', v:'🍽️', f:'Phagocytosis vs. Pinocytosis vs. Exocytosis?', b:'Phago = cell eating (solid/bacteria) · Pino = cell drinking (fluid) · Exo = dumping OUT', h:'Phago & Pino are types of Endocytosis (bringing IN)'},
+  {cat:'u4', v:'🎈', f:'Cell placed in PURE WATER (Hypotonic) — which way does water move?', b:'Water ENTERS cell → Animal LYSES (bursts), Plant becomes TURGID', h:'Station 9: Hypo = swells like a Hippo!'},
+  {cat:'u4', v:'🧂', f:'Cell placed in SALT WATER (Hypertonic) — which way does water move?', b:'Water LEAVES cell → Animal shrivels, Plant undergoes PLASMOLYSIS', h:'Station 9: Salt sucks water OUT of the cell'},
+  {cat:'u4', v:'📐', f:'Why are cells tiny? (Surface-Area-to-Volume ratio)', b:'Small cells have a HIGH SA:V ratio → faster nutrient/waste transport across membrane', h:'As a cell gets bigger, volume grows faster than surface area!'}
+];
+
+let deck = [...allCards], idx = 0, flipped = false, got = 0, miss = 0;
+function filterCards(cat, btn) {
+  document.querySelectorAll('.fc-filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  deck = cat === 'all' ? [...allCards] : allCards.filter(c => c.cat === cat);
+  idx = 0; flipped = false; got = 0; miss = 0; renderCard();
+}
+function renderCard() {
+  const c = deck[idx];
+  document.getElementById('fc-cat').textContent = c.cat.toUpperCase();
+  document.getElementById('fc-visual').textContent = c.v;
+  document.getElementById('fc-front').textContent = c.f;
+  document.getElementById('fc-back').textContent = c.b;
+  document.getElementById('fc-back').style.display = flipped ? 'block' : 'none';
+  document.getElementById('fc-hint').textContent = flipped ? c.h : 'Tap card (or press Space) to flip';
+  document.getElementById('fc-card').classList.toggle('flipped', flipped);
+  document.getElementById('fc-counter').textContent = `Card ${idx + 1} of ${deck.length}`;
+  document.getElementById('fc-score').textContent = `Got it: ${got} · Drill again: ${miss}`;
+  document.getElementById('fc-bar').style.width = `${Math.min(100, (got / deck.length) * 100)}%`;
+}
+function flipCard() { flipped = !flipped; renderCard(); }
+function markCard(ok) {
+  if (ok) got++; else { miss++; deck.push(deck[idx]); }
+  idx = (idx + 1) % deck.length; flipped = false; renderCard();
+}
+document.addEventListener('keydown', e => {
+  if (document.getElementById('cards').classList.contains('active') && e.code === 'Space') { e.preventDefault(); flipCard(); }
+});
+renderCard();
+
+// 15 Rapid-Fire Bio Quiz Questions
+const quizData = [
+  {q:"A food sample turns BLUE-BLACK when Iodine is added. What macromolecule is present?", o:["Glucose","Starch","Protein","Lipid"], a:1, e:"Iodine turns blue-black for starch; Benedict's = glucose (orange), Biuret = protein (purple)."},
+  {q:"A single-celled organism is placed in a drop of pure water (hypotonic). What happens?", o:["Water leaves; cell shrinks","Water enters; cell swells/may lyse","No net movement","Solutes pump out by osmosis"], a:1, e:"Water enters a cell in a hypotonic solution (higher solute inside than outside)."},
+  {q:"Which process BREAKS a polysaccharide into monosaccharides by ADDING water?", o:["Dehydration synthesis","Hydrolysis","Facilitated diffusion","Phagocytosis"], a:1, e:"Hydrolysis uses water to split polymers into monomers; dehydration synthesis builds polymers and releases water."},
+  {q:"Producers store 1,000,000 kcal of energy. Roughly how much reaches Tertiary Consumers?", o:["100,000 kcal","10,000 kcal","1,000 kcal","100 kcal"], a:2, e:"10% rule: 1,000,000 (Prod) → 100,000 (1°) → 10,000 (2°) → 1,000 (3°)."},
+  {q:"Which organelle breaks down drugs and toxins in liver cells?", o:["Rough ER","Smooth ER","Golgi apparatus","Nucleolus"], a:1, e:"Station 7: Smooth ER synthesizes lipids and breaks down drugs/toxins in the liver."},
+  {q:"Which structures are found in ALL THREE: prokaryotic, plant, and animal cells?", o:["Nucleus & mitochondria","Cell wall & chloroplasts","Plasma membrane & ribosomes","Centrioles & lysosomes"], a:2, e:"Station 6: All cells have plasma membrane, ribosomes, cytoskeleton, and DNA."},
+  {q:"How do oxygen (O₂) and carbon dioxide (CO₂) enter and leave cells?", o:["Active transport","Simple diffusion (passive)","Phagocytosis","Exocytosis"], a:1, e:"Station 8: Small nonpolar gases O₂ and CO₂ move directly across the bilayer by simple diffusion (no ATP)."},
+  {q:"Which test turns VIOLET/PURPLE in the presence of protein?", o:["Benedict's","Iodine","Biuret","Brown paper"], a:2, e:"Biuret reagent turns violet/purple for proteins."},
+  {q:"In a trophic cascade (Jaguar → Iguana → Plants), what is the jaguar's indirect effect on plants?", o:["Negative (−)","Positive (+)","Neutral (0)","Eliminates producers"], a:1, e:"Station 2: Jaguars reduce iguanas (−), which reduces plant eating (−), creating a (+) boost for plants."},
+  {q:"Prokaryotes that live in extreme environments belong to which Domain?", o:["Bacteria","Archaea","Eukarya","Protista"], a:1, e:"Station 10: Archaea = extreme prokaryotes; Bacteria = widespread prokaryotes."},
+  {q:"Which carbohydrate is used for energy STORAGE in ANIMALS?", o:["Starch","Cellulose","Glycogen","Sucrose"], a:2, e:"Station 5: Glycogen = animal storage; Starch = plant storage; Cellulose = plant structure."},
+  {q:"Moving solutes AGAINST their concentration gradient (low → high) using ATP is:", o:["Osmosis","Facilitated diffusion","Active transport","Simple diffusion"], a:2, e:"Station 8: Active transport moves solutes against the gradient (hypotonic → hypertonic) and requires ATP."},
+  {q:"Which organelle modifies proteins from the ER and 'ships' them in vesicles?", o:["Lysosome","Golgi apparatus","Peroxisome","Contractile vacuole"], a:1, e:"Station 7: Golgi looks like flattened sacs and modifies/ships ER products."},
+  {q:"A plant cell placed in salt water (hypertonic) loses water and the membrane pulls away from the cell wall. This is called:", o:["Turgor","Lysis","Plasmolysis","Endocytosis"], a:2, e:"Hypertonic solution pulls water out of plant cells → plasmolysis."},
+  {q:"Why does ice float on liquid water?", o:["Ionic bonds push water apart","Hydrogen bonds form a less-dense crystal lattice","Covalent bonds break at 0°C","Water loses polarity when frozen"], a:1, e:"Hydrogen bonds lock frozen water into an open crystal lattice that is less dense than liquid water."}
+];
+
+let qi = 0, qs = 0, qa = 0, locked = false;
+function renderQ() {
+  locked = false;
+  const item = quizData[qi];
+  document.getElementById('q-num').textContent = `Question ${qi + 1} of ${quizData.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qs} / ${qa}`;
+  document.getElementById('q-text').textContent = item.q;
+  document.getElementById('q-exp').style.display = 'none';
+  document.getElementById('q-next').style.display = 'none';
+  document.getElementById('q-opts').innerHTML = item.o.map((txt, i) =>
+    `<button class="opt" onclick="pick(${i}, this)">${String.fromCharCode(65+i)}. ${txt}</button>`
+  ).join('');
+}
+function pick(i, btn) {
+  if (locked) return;
+  locked = true; qa++;
+  const item = quizData[qi];
+  const btns = document.querySelectorAll('#q-opts .opt');
+  btns[item.a].classList.add('correct');
+  if (i === item.a) qs++; else btn.classList.add('wrong');
+  document.getElementById('q-score').textContent = `Score: ${qs} / ${qa}`;
+  const exp = document.getElementById('q-exp');
+  exp.textContent = (i === item.a ? '✅ Correct! ' : '❌ Not quite. ') + item.e;
+  exp.style.display = 'block';
+  document.getElementById('q-next').style.display = 'inline-block';
+  document.getElementById('q-next').textContent = qi + 1 < quizData.length ? 'Next Question →' : `Finish (${qs}/${qa})`;
+}
+function nextQ() {
+  if (qi + 1 < quizData.length) { qi++; renderQ(); }
+  else { alert(`Quiz Complete! Score: ${qs} / ${qa} (${Math.round(qs/qa*100)}%)`); }
+}
+function resetQuiz() { qi = 0; qs = 0; qa = 0; renderQ(); }
+renderQ();
+</script>
+</body>
+</html>
