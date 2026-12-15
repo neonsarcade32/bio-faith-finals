@@ -168,7 +168,7 @@
       <span id="fc-score">Got it: 0 · Missed: 0</span>
       <div style="display:flex;gap:6px">
         <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="shuffleDeck()">🔀 Shuffle</button>
-        <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="copyMissed()">📋 Copy Missed</button>
+        <button class="btn red" id="rereview-top" style="padding:4px 12px;font-size:.78rem;display:none" onclick="startMissedReview()">🔁 Re-Review Missed (0)</button>
         <button class="btn" style="padding:4px 10px;font-size:.78rem" onclick="resetProgress()">🗑️ Reset</button>
       </div>
     </div>
@@ -347,15 +347,12 @@ function startMissedReview() {
   filterCards('missed', btn);
 }
 
-function copyMissed() {
-  if (missedSet.size === 0) { alert('No missed cards yet!'); return; }
-  const lines = allCards.filter(c => missedSet.has(c.f)).map((c, i) => `${i+1}. ${c.f} (Answer: ${c.b})`);
-  const txt = 'Review these missed Bio questions with me:\n' + lines.join('\n');
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(txt).then(() => alert(`Copied ${lines.length} missed question(s) — paste them in chat to re-review!`));
-  } else {
-    prompt('Copy your missed questions:', txt);
-  }
+function updateMissedButtons() {
+  const n = missedSet.size;
+  document.getElementById('missed-btn').textContent = `🔁 Missed (${n})`;
+  const topBtn = document.getElementById('rereview-top');
+  topBtn.textContent = `🔁 Re-Review Missed (${n})`;
+  topBtn.style.display = n > 0 ? 'inline-block' : 'none';
 }
 
 function resetProgress() {
@@ -429,7 +426,7 @@ function renderCard() {
   document.getElementById('fc-front').textContent = c.f;
   document.getElementById('fc-counter').textContent = `Card ${idx + 1} of ${deck.length}`;
   document.getElementById('fc-score').textContent = `Got it: ${gotSet.size} · Missed: ${missedSet.size}`;
-  document.getElementById('missed-btn').textContent = `🔁 Missed (${missedSet.size})`;
+  updateMissedButtons();
   document.getElementById('fc-bar').style.width = `${Math.min(100, (gotSet.size / allCards.length) * 100)}%`;
 
   const backEl = document.getElementById('fc-back');
@@ -483,7 +480,7 @@ function pickMC(i, btn) {
   saveProgress();
   document.getElementById('fc-hint').textContent = (ok ? '✅ Correct! ' : '❌ Missed — saved to Missed pile for re-review. ') + c.h;
   document.getElementById('fc-score').textContent = `Got it: ${gotSet.size} · Missed: ${missedSet.size}`;
-  document.getElementById('missed-btn').textContent = `🔁 Missed (${missedSet.size})`;
+  updateMissedButtons();
   document.getElementById('fc-bar').style.width = `${Math.min(100, (gotSet.size / allCards.length) * 100)}%`;
 }
 
