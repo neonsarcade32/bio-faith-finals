@@ -125,6 +125,41 @@
   .btn.green { background: rgba(34,197,94,.2); border-color: var(--green); color: #bbf7d0; }
   .btn.red { background: rgba(248,113,113,.2); border-color: var(--red); color: #fecaca; }
   .essay-item { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; margin-top: 8px; font-size: .92rem; }
+
+  /* 🎮 BIO BOSS RUSH GAME */
+  .game-wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .boss-select { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .boss-pick {
+    background: var(--card); border: 2px solid var(--border); border-radius: 12px;
+    padding: 10px; text-align: center; cursor: pointer; color: var(--text); font-weight: 700; font-size: .84rem;
+  }
+  .boss-pick.active { border-color: var(--amber); background: #262038; }
+  .boss-pick.defeated { border-color: var(--green); opacity: .85; }
+  .arena {
+    background: linear-gradient(135deg, #172554 0%, #1e1b4b 100%);
+    border: 2px solid #4338ca; border-radius: 16px; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .hud { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 800; font-size: .92rem; }
+  .boss-row { display: flex; align-items: center; gap: 14px; }
+  .boss-avatar { font-size: 3.3rem; line-height: 1; transition: transform .15s; }
+  .boss-avatar.hit { transform: scale(1.2) rotate(-8deg); filter: drop-shadow(0 0 12px #f87171); }
+  .hp-wrap { flex: 1; }
+  .hp-track { height: 16px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #475569; margin-top: 4px; }
+  .hp-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f97316); width: 100%; transition: width .3s; }
+  .dmg-banner {
+    text-align: center; font-weight: 800; font-size: .95rem; min-height: 24px; color: var(--amber);
+  }
+  .powerups { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .pwr {
+    background: #0b1220; color: var(--amber); border: 1px solid var(--amber);
+    padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 800; cursor: pointer;
+  }
+  .pwr:disabled { opacity: .35; cursor: not-allowed; }
+  .game-qcard {
+    background: var(--card); border: 2px solid var(--border); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
 </style>
 </head>
 <body>
@@ -142,8 +177,9 @@
 
 <nav class="tabs">
   <button class="active" onclick="showTab('cards', this)">1. Bio Flashcards &amp; Hard MC (105)</button>
-  <button onclick="showTab('visuals', this)">2. Bio Visual Cheat Sheets (All 4 Units)</button>
-  <button class="faith-tab" onclick="showTab('faith', this)">3. Faith 5-Min Crash Sheet</button>
+  <button onclick="showTab('game', this)">2. 🎮 Bio Boss Rush Game</button>
+  <button onclick="showTab('visuals', this)">3. Bio Visual Cheat Sheets</button>
+  <button class="faith-tab" onclick="showTab('faith', this)">4. Faith 5-Min Crash Sheet</button>
 </nav>
 
 <!-- ==================== TAB 1: FLASHCARDS + OPTIONAL HARD MC ==================== -->
@@ -200,7 +236,48 @@
   </div>
 </section>
 
-<!-- ==================== TAB 2: COMPLETE BIO VISUAL CHEAT SHEETS ==================== -->
+<!-- ==================== TAB 2: BIO BOSS RUSH GAME ==================== -->
+<section id="game" class="panel">
+  <div class="game-wrap">
+    <div class="boss-select" id="boss-select"></div>
+
+    <div class="arena">
+      <div class="hud">
+        <span id="g-hearts">❤️❤️❤️❤️❤️</span>
+        <span id="g-streak" style="color:var(--amber)">🔥 Streak: 0 (1x)</span>
+        <span id="g-score" style="color:var(--green)">🏆 0 pts</span>
+      </div>
+      <div class="boss-row">
+        <div class="boss-avatar" id="g-avatar">🦠</div>
+        <div class="hp-wrap">
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:.95rem">
+            <span id="g-boss-name">Boss 1: The Extremophile (Unit 1)</span>
+            <span id="g-hp-txt" style="color:#fca5a5">100 / 100 HP</span>
+          </div>
+          <div class="hp-track"><div class="hp-fill" id="g-hp-bar"></div></div>
+        </div>
+      </div>
+      <div class="dmg-banner" id="g-banner">Answer right to attack! Build a 3-streak for power-ups.</div>
+      <div class="powerups">
+        <button class="pwr" id="pwr-5050" onclick="use5050()">✂️ 50/50 Cut (<span id="c-5050">1</span>)</button>
+        <button class="pwr" id="pwr-heal" onclick="useHeal()">💚 Heal +1 ❤️ (<span id="c-heal">1</span>)</button>
+        <button class="pwr" style="border-color:var(--blue);color:var(--blue)" onclick="startBoss(currentBossIdx)">🔄 Restart Boss</button>
+      </div>
+    </div>
+
+    <div class="game-qcard" id="g-qcard">
+      <img class="fc-img" id="g-img" style="display:none" alt="Question diagram" />
+      <div id="g-qtext" style="font-size:1.18rem;font-weight:800"></div>
+      <div class="mc-opts" id="g-opts"></div>
+      <div id="g-exp" style="font-size:.9rem;color:var(--muted);display:none"></div>
+      <div class="btn-row" style="margin-top:4px">
+        <button class="btn green" id="g-next" style="display:none" onclick="nextGameQ()">Next Attack →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 3: COMPLETE BIO VISUAL CHEAT SHEETS ==================== -->
 <section id="visuals" class="panel">
   <div class="grid">
     <div class="card">
@@ -509,6 +586,178 @@ document.addEventListener('keydown', e => {
 });
 
 renderCard();
+
+// ==================== 🎮 BIO BOSS RUSH ENGINE ====================
+const bosses = [
+  { id: 'u1', icon: '🦠', name: 'Unit 1: Extremophile', hp: 100 },
+  { id: 'u2', icon: '🐆', name: 'Unit 2: Apex Predator', hp: 100 },
+  { id: 'u3', icon: '🧪', name: 'Unit 3: Molecule Titan', hp: 100 },
+  { id: 'u4', icon: '🧫', name: 'Unit 4: Cell Guardian', hp: 100 },
+  { id: 'all', icon: '👑', name: 'FINAL BOSS: All Units', hp: 160 }
+];
+
+let currentBossIdx = 0, bossHP = 100, bossMaxHP = 100;
+let gHearts = 5, gStreak = 0, gScore = 0, g5050 = 1, gHeal = 1;
+let gPool = [], gPoolIdx = 0, gCurOpts = [], gLocked = false;
+let defeatedBosses = new Set();
+
+function renderBossBar() {
+  document.getElementById('boss-select').innerHTML = bosses.map((b, i) => `
+    <button class="boss-pick ${i === currentBossIdx ? 'active' : ''} ${defeatedBosses.has(i) ? 'defeated' : ''}" onclick="startBoss(${i})">
+      <div style="font-size:1.45rem">${b.icon}</div>
+      <div>${b.name}</div>
+      <div style="font-size:.72rem;color:${defeatedBosses.has(i) ? 'var(--green)' : 'var(--muted)'}">${defeatedBosses.has(i) ? '✅ Defeated' : b.hp + ' HP'}</div>
+    </button>
+  `).join('');
+}
+
+function buildGamePool(unitId) {
+  let pool = unitId === 'all' ? [...allCards] : allCards.filter(c => c.cat === unitId);
+  if (pool.length < 5) pool = [...allCards];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool;
+}
+
+function startBoss(bIdx) {
+  currentBossIdx = bIdx;
+  const b = bosses[bIdx];
+  bossMaxHP = b.hp; bossHP = b.hp;
+  gHearts = 5; gStreak = 0; g5050 = 1; gHeal = 1;
+  gPool = buildGamePool(b.id); gPoolIdx = 0;
+  document.getElementById('g-avatar').textContent = b.icon;
+  document.getElementById('g-boss-name').textContent = b.name;
+  document.getElementById('g-banner').textContent = '⚔️ Battle started! Answer right to deal damage.';
+  renderBossBar();
+  updateGameHUD();
+  loadGameQ();
+}
+
+function updateGameHUD() {
+  document.getElementById('g-hearts').textContent = '❤️'.repeat(Math.max(0, gHearts)) + '🖤'.repeat(Math.max(0, 5 - gHearts));
+  const mult = gStreak >= 5 ? 2 : gStreak >= 3 ? 1.5 : 1;
+  document.getElementById('g-streak').textContent = `🔥 Streak: ${gStreak} (${mult}x)`;
+  document.getElementById('g-score').textContent = `🏆 ${gScore} pts`;
+  document.getElementById('g-hp-txt').textContent = `${Math.max(0, bossHP)} / ${bossMaxHP} HP`;
+  document.getElementById('g-hp-bar').style.width = `${Math.max(0, (bossHP / bossMaxHP) * 100)}%`;
+  document.getElementById('c-5050').textContent = g5050;
+  document.getElementById('c-heal').textContent = gHeal;
+  document.getElementById('pwr-5050').disabled = g5050 <= 0 || gLocked;
+  document.getElementById('pwr-heal').disabled = gHeal <= 0 || gHearts >= 5;
+}
+
+function loadGameQ() {
+  if (bossHP <= 0) {
+    defeatedBosses.add(currentBossIdx);
+    renderBossBar();
+    document.getElementById('g-img').style.display = 'none';
+    document.getElementById('g-qtext').textContent = `🎉 YOU DEFEATED ${bosses[currentBossIdx].name}!`;
+    document.getElementById('g-opts').innerHTML = '';
+    const exp = document.getElementById('g-exp');
+    exp.style.display = 'block';
+    exp.textContent = `Score: ${gScore} pts · Missed questions auto-saved to your Re-Review pile.`;
+    const nxt = document.getElementById('g-next');
+    nxt.style.display = 'inline-block';
+    nxt.textContent = currentBossIdx + 1 < bosses.length ? `Fight Next Boss (${bosses[currentBossIdx + 1].icon}) →` : 'Play Final Boss Again 🔄';
+    nxt.onclick = () => startBoss(currentBossIdx + 1 < bosses.length ? currentBossIdx + 1 : 4);
+    return;
+  }
+  if (gHearts <= 0) {
+    document.getElementById('g-img').style.display = 'none';
+    document.getElementById('g-qtext').textContent = `💀 Knocked Out! (${bossHP} HP left on ${bosses[currentBossIdx].name})`;
+    document.getElementById('g-opts').innerHTML = '';
+    const exp = document.getElementById('g-exp');
+    exp.style.display = 'block';
+    exp.textContent = 'Every question you missed was saved to your Re-Review Missed pile. Ready for a rematch?';
+    const nxt = document.getElementById('g-next');
+    nxt.style.display = 'inline-block';
+    nxt.textContent = '🔄 Rematch Boss';
+    nxt.onclick = () => startBoss(currentBossIdx);
+    return;
+  }
+
+  gLocked = false;
+  if (gPoolIdx >= gPool.length) { gPool = buildGamePool(bosses[currentBossIdx].id); gPoolIdx = 0; }
+  const c = gPool[gPoolIdx++];
+  const img = document.getElementById('g-img');
+  if (c.img) { img.src = c.img; img.style.display = 'block'; } else { img.style.display = 'none'; }
+  document.getElementById('g-qtext').textContent = c.f;
+  document.getElementById('g-exp').style.display = 'none';
+  const nxt = document.getElementById('g-next');
+  nxt.style.display = 'none';
+  nxt.textContent = 'Next Attack →';
+  nxt.onclick = nextGameQ;
+
+  gCurOpts = c.o.map((txt, i) => ({ txt, isCorrect: i === c.a }));
+  for (let i = gCurOpts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [gCurOpts[i], gCurOpts[j]] = [gCurOpts[j], gCurOpts[i]];
+  }
+  document.getElementById('g-opts').innerHTML = gCurOpts.map((o, i) =>
+    `<button class="opt" onclick="attack(${i}, this)">${String.fromCharCode(65+i)}. ${o.txt}</button>`
+  ).join('');
+  updateGameHUD();
+}
+
+function attack(i, btn) {
+  if (gLocked) return;
+  gLocked = true;
+  const c = gPool[gPoolIdx - 1];
+  const btns = document.querySelectorAll('#g-opts .opt');
+  gCurOpts.forEach((o, k) => {
+    btns[k].disabled = true;
+    if (o.isCorrect) btns[k].classList.add('correct');
+  });
+  const ok = gCurOpts[i].isCorrect;
+  const banner = document.getElementById('g-banner');
+  const av = document.getElementById('g-avatar');
+  if (ok) {
+    gStreak++;
+    const mult = gStreak >= 5 ? 2 : gStreak >= 3 ? 1.5 : 1;
+    const dmg = Math.round(20 * mult);
+    bossHP = Math.max(0, bossHP - dmg);
+    gScore += dmg * 10;
+    gotSet.add(c.f); missedSet.delete(c.f);
+    let bonus = '';
+    if (gStreak > 0 && gStreak % 3 === 0) { g5050++; bonus = ' · +1 ✂️ 50/50 earned!'; }
+    banner.textContent = `💥 DIRECT HIT! -${dmg} HP${mult > 1 ? ' CRIT!' : ''}${bonus}`;
+    av.classList.add('hit'); setTimeout(() => av.classList.remove('hit'), 260);
+  } else {
+    btn.classList.add('wrong');
+    gStreak = 0; gHearts--;
+    missedSet.add(c.f);
+    banner.textContent = '🛡️ Boss blocked & hit you (-1 ❤️)! Saved to Missed pile.';
+  }
+  saveProgress();
+  updateMissedButtons();
+  updateGameHUD();
+  const exp = document.getElementById('g-exp');
+  exp.textContent = (ok ? '✅ ' : '❌ ') + c.h;
+  exp.style.display = 'block';
+  document.getElementById('g-next').style.display = 'inline-block';
+}
+
+function use5050() {
+  if (g5050 <= 0 || gLocked) return;
+  const btns = [...document.querySelectorAll('#g-opts .opt')];
+  const wrongIdxs = gCurOpts.map((o, i) => (!o.isCorrect && !btns[i].disabled) ? i : -1).filter(i => i >= 0);
+  if (wrongIdxs.length < 2) return;
+  g5050--;
+  wrongIdxs.slice(0, 2).forEach(i => { btns[i].disabled = true; btns[i].style.opacity = '0.25'; });
+  updateGameHUD();
+}
+
+function useHeal() {
+  if (gHeal <= 0 || gHearts >= 5) return;
+  gHeal--; gHearts++;
+  document.getElementById('g-banner').textContent = '💚 Healed +1 Heart!';
+  updateGameHUD();
+}
+
+function nextGameQ() { loadGameQ(); }
+startBoss(0);
 </script>
 </body>
 </html>
